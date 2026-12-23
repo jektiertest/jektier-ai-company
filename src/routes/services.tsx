@@ -1,0 +1,55 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { Card, PageTitle, Section, SectionTitle } from "@/components/site/Layout";
+import { PriceTable } from "@/components/site/Pricing";
+import { T } from "@/components/site/Text";
+import { WhatsAppButton } from "@/components/site/WhatsAppButton";
+import { families, nav, pageHead, smallStart, ui, whatsappMessages } from "@/content/site";
+
+export const Route = createFileRoute("/services")({
+  staticData: { sitemap: true },
+  head: () => pageHead("services", "/services"),
+  component: ServicesPage,
+});
+
+function ServicesPage() {
+  return (
+    <>
+      <PageTitle title={nav[2].label} />
+      <Section>
+        <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
+          {families.map((family) => (
+            <Card key={family.id} className="flex h-full flex-col">
+              <h2 className="text-2xl font-bold">{family.name}</h2>
+              <dl className="mt-5 flex grow flex-col gap-5">
+                <div>
+                  <dt className="text-sm font-semibold text-primary">{ui.problemTitle}</dt>
+                  <dd className="mt-1 text-muted-foreground">{family.problem}</dd>
+                </div>
+                <div className="grow">
+                  <dt className="text-sm font-semibold text-primary">{ui.getTitle}</dt>
+                  <dd className="mt-1">{family.get}</dd>
+                </div>
+                <div className="border-t border-border pt-4">
+                  <dt className="text-sm font-semibold text-primary">{ui.priceTitle}</dt>
+                  <dd className="mt-1 text-lg font-bold">
+                    <T>{family.price}</T>
+                  </dd>
+                </div>
+              </dl>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section className="border-t border-border">
+        <div className="max-w-2xl">
+          <SectionTitle>{smallStart.title}</SectionTitle>
+          <PriceTable caption={smallStart.title} rows={smallStart.items} />
+          <p className="mt-8 text-lg">{smallStart.closing}</p>
+          <WhatsAppButton className="mt-4 w-full sm:w-auto" message={whatsappMessages.notFound} />
+        </div>
+      </Section>
+    </>
+  );
+}
