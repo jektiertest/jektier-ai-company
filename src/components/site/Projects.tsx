@@ -14,7 +14,7 @@ export function ProjectLink({ project }: { project: Project }) {
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center gap-2 text-primary underline-offset-4 transition-colors duration-200 hover:underline"
+      className="inline-flex min-h-11 items-center gap-2 text-highlight underline-offset-4 transition-colors duration-200 hover:underline"
     >
       <ExternalLink className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       <span>{ui.openSite}</span>

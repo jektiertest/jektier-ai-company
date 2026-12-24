@@ -21,10 +21,23 @@ function AboutPage() {
           <div className="max-w-2xl">
             <p className="text-xl leading-loose">{home.founder}</p>
             <p className="mt-6 flex items-start gap-2 text-muted-foreground">
-              <MapPin className="mt-1.5 size-5 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+              <MapPin className="mt-1.5 size-5 shrink-0 text-highlight" strokeWidth={1.5} aria-hidden="true" />
               <span>{site.workArea}</span>
             </p>
           </div>
+        </div>
+      </Section>
+
+      <Section className="border-t border-border">
+        <div className="flex justify-center rounded-2xl bg-[#000000] p-6 md:p-10">
+          <img
+            src={site.logoFull}
+            alt={site.brand}
+            width={360}
+            height={360}
+            loading="lazy"
+            className="h-auto w-full max-w-[360px]"
+          />
         </div>
       </Section>
 

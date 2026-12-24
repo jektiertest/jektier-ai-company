@@ -71,18 +71,18 @@ export const site = {
   brandAr: "جيكتر",
   baseUrl: "https://jektier-ai-company.lovable.app",
   ogImage: "https://jektier-ai-company.lovable.app/og-image.png",
+  logoGear: "/assets/logo-gear-96.png",
+  logoFull: "/assets/logo-jektier-720.png",
   location: "الغردقة، مصر",
   workArea: "الغردقة، البحر الأحمر، ومصر كلها ريموت.",
   // Owner fills these. Empty means the placeholder chip is shown instead.
-  whatsappNumber: "",
+  whatsappNumber: "201003546212",
   email: "",
   footerLine: `موقع شغّال، وبوت يرد على عملاءك ${n(f.botHoursPerDay)} ساعة.`,
   copyright: `© ${n(f.copyrightYear).replace(",", "")} جيكتر`,
 } as const;
 
 export const placeholders = {
-  domain: "[[PLACEHOLDER: OFFICIAL DOMAIN]]",
-  whatsapp: "[[PLACEHOLDER: COMPANY WHATSAPP]]",
   email: "[[PLACEHOLDER: COMPANY EMAIL]]",
   screenshots: "[[PLACEHOLDER: PROJECT SCREENSHOTS]]",
   founderPhoto: "[[PLACEHOLDER: FOUNDER PHOTO]]",
@@ -135,6 +135,7 @@ export const ui = {
   workCta: "شوف شغلنا",
   details: "التفاصيل",
   contactCta: "ابعت طلبك",
+  startCta: "ابدأ الآن",
   openSite: "افتح الموقع",
   privacy: "سياسة الخصوصية",
   whatsappLabel: "واتساب",
@@ -295,6 +296,7 @@ export const families = [
     id: "site",
     icon: "site",
     name: "موقع أو واجهة",
+    english: "Digital Systems",
     problem: "عميلك بيسأل عن الأسعار والمواعيد على واتساب، ومفيش صفحة تبعتهاله.",
     get: "صفحة هبوط أو موقع كامل أو متجر أو نظام حجز. سريع، على الموبايل، وبيستقبل الطلبات فعلًا.",
     price: from(f.landing),
@@ -303,6 +305,7 @@ export const families = [
     id: "bot",
     icon: "bot",
     name: "بوت ومساعد ذكي",
+    english: "AI Solutions",
     problem: "نفس الأسئلة بتتكرر كل يوم، وإنت بترد بإيدك، وبعد نص الليل محدش بيرد.",
     get: "بوت بيرد من معلوماتك المعتمدة، بالعربي، وبيحوّل الحالة المهمة لك.",
     price: `من ${fixedPlusMonthly(f.bot, f.botMonthly)}`,
@@ -311,6 +314,7 @@ export const families = [
     id: "automation",
     icon: "automation",
     name: "أتمتة وربط",
+    english: "Automation Systems",
     problem: "الطلبات بتتنقل بإيدك بين واتساب والشيت والإيميل، وبتتوه.",
     get: "الفورم والواتساب والشيت والإيميل بيتكلموا مع بعض بدل النقل اليدوي.",
     price: from(f.automationFrom),
@@ -474,6 +478,11 @@ export const processPage = {
 // ---------------------------------------------------------------------------
 // Home
 // ---------------------------------------------------------------------------
+export const brand = {
+  englishLine: "Your Business Has a Problem. We Build the Digital Solution.",
+  arabicLine: "حلول ذكية لأعمالك، وأنظمة تعمل بكفاءة.",
+} as const;
+
 export const home = {
   headline: `موقع شغّال، وبوت يرد على عملاءك ${n(f.botHoursPerDay)} ساعة`,
   sub: "بنبني للشركات الصغيرة موقع وبوت ذكي على مقاس شغلها، بسعر مكتوب قبل ما تدفع، والحسابات والبيانات باسمك.",
@@ -671,6 +680,8 @@ export const jsonLd = {
   description: seo.home.description,
   url: site.baseUrl,
   image: site.ogImage,
+  logo: `${site.baseUrl}/assets/logo-jektier.png`,
+  telephone: `+${site.whatsappNumber}`,
   areaServed: [
     { "@type": "City", name: "Hurghada" },
     { "@type": "AdministrativeArea", name: "Red Sea" },
@@ -684,3 +695,42 @@ export const jsonLd = {
   },
   sameAs: projects.map((p) => p.url),
 };
+
+// ---------------------------------------------------------------------------
+// Admin (not linked from the site)
+// ---------------------------------------------------------------------------
+export const admin = {
+  title: "لوحة الطلبات",
+  passwordLabel: "كلمة السر",
+  login: "ادخل",
+  wrongPassword: "كلمة السر غلط.",
+  notConfigured: "كلمة السر لسه ما اتحطتش في إعدادات المشروع.",
+  logout: "خروج",
+  today: "طلبات النهارده",
+  week: "طلبات الأسبوع ده",
+  unreplied: "لسه ما اتردش عليها",
+  from: "من تاريخ",
+  to: "لحد تاريخ",
+  status: "حالة الرد",
+  all: "الكل",
+  replied: "تم الرد",
+  notReplied: "ما اتردش",
+  clear: "امسح الفلاتر",
+  export: "تنزيل CSV",
+  empty: "مفيش طلبات بالفلاتر دي.",
+  loading: "بيحمّل...",
+  loadError: "الطلبات ما اتحمّلتش. جرّب تاني.",
+  whatsapp: "واتساب",
+  showing: "ظاهر",
+  of: "من",
+  columns: {
+    name: "الاسم",
+    whatsapp: "واتساب",
+    business: "النشاط",
+    note: "ملاحظة",
+    source_page: "الصفحة",
+    created_at: "وقت الطلب",
+    status: "الحالة",
+    replied_at: "وقت الرد",
+  },
+} as const;

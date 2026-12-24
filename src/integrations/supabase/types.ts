@@ -21,7 +21,9 @@ export type Database = {
           id: string
           name: string
           note: string | null
+          replied_at: string | null
           source_page: string
+          status: string
           whatsapp: string
         }
         ComputedFields: never
@@ -31,7 +33,9 @@ export type Database = {
           id?: string
           name: string
           note?: string | null
+          replied_at?: string | null
           source_page?: string
+          status?: string
           whatsapp: string
         }
         Update: {
@@ -40,7 +44,9 @@ export type Database = {
           id?: string
           name?: string
           note?: string | null
+          replied_at?: string | null
           source_page?: string
+          status?: string
           whatsapp?: string
         }
         Relationships: []

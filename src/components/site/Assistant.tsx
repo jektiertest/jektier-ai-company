@@ -173,15 +173,16 @@ export function Assistant() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="fixed bottom-20 left-3 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-primary bg-card px-4 text-sm font-semibold text-primary transition-colors duration-200 hover:bg-secondary md:bottom-6 md:left-6"
+          aria-label={assistant.button}
+          className="fixed bottom-[4.75rem] left-3 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-ai bg-card px-4 text-sm font-semibold text-foreground transition-colors duration-200 hover:bg-secondary md:bottom-5 md:left-4 md:size-12 md:justify-center md:px-0 min-[1680px]:left-6 min-[1680px]:w-auto min-[1680px]:px-4"
         >
-          <MessageSquareText className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
-          {assistant.button}
+          <MessageSquareText className="size-5 shrink-0 text-ai" strokeWidth={1.5} aria-hidden="true" />
+          <span className="md:hidden min-[1680px]:inline">{assistant.button}</span>
         </button>
       ) : (
         <section
           aria-label={assistant.title}
-          className="fade-up fixed bottom-20 left-3 z-40 flex max-h-[min(34rem,calc(100dvh-10rem))] w-[min(23rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-border bg-card md:bottom-6 md:left-6 md:max-h-[min(36rem,calc(100dvh-6rem))]"
+          className="fade-up fixed bottom-[4.75rem] left-3 z-40 flex max-h-[min(34rem,calc(100dvh-10rem))] w-[min(23rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-ai bg-card md:bottom-5 md:left-4 md:max-h-[min(36rem,calc(100dvh-6rem))]"
         >
           <header className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
             <h2 className="text-base font-bold">{assistant.title}</h2>
@@ -214,7 +215,7 @@ export function Assistant() {
                     <button
                       type="button"
                       onClick={() => speak(m.text)}
-                      className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-xs text-primary underline-offset-4 hover:underline"
+                      className="mt-1 inline-flex min-h-11 items-center gap-1.5 text-xs text-highlight underline-offset-4 hover:underline"
                     >
                       <Volume2 className="size-4" strokeWidth={1.5} aria-hidden="true" />
                       {assistant.listen}
@@ -246,7 +247,7 @@ export function Assistant() {
                 aria-pressed={listening}
                 className={cn(
                   "inline-flex size-11 shrink-0 items-center justify-center rounded-full border transition-colors duration-200",
-                  listening ? "border-primary bg-primary text-primary-foreground" : "border-border text-primary",
+                  listening ? "border-primary bg-primary text-primary-foreground" : "border-border text-highlight",
                 )}
               >
                 <Mic className="size-5" strokeWidth={1.5} aria-hidden="true" />

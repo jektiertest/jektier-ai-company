@@ -20,18 +20,23 @@ function ServicesPage() {
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           {families.map((family) => (
             <Card key={family.id} className="flex h-full flex-col">
-              <h2 className="text-2xl font-bold">{family.name}</h2>
+              <p dir="ltr" className="text-right">
+                <span className="inline-block rounded-full border border-ai px-2.5 py-0.5 text-xs font-medium text-ai">
+                  {family.english}
+                </span>
+              </p>
+              <h2 className="mt-2 text-2xl font-bold">{family.name}</h2>
               <dl className="mt-5 flex grow flex-col gap-5">
                 <div>
-                  <dt className="text-sm font-semibold text-primary">{ui.problemTitle}</dt>
+                  <dt className="text-sm font-semibold text-highlight">{ui.problemTitle}</dt>
                   <dd className="mt-1 text-muted-foreground">{family.problem}</dd>
                 </div>
                 <div className="grow">
-                  <dt className="text-sm font-semibold text-primary">{ui.getTitle}</dt>
+                  <dt className="text-sm font-semibold text-highlight">{ui.getTitle}</dt>
                   <dd className="mt-1">{family.get}</dd>
                 </div>
                 <div className="border-t border-border pt-4">
-                  <dt className="text-sm font-semibold text-primary">{ui.priceTitle}</dt>
+                  <dt className="text-sm font-semibold text-highlight">{ui.priceTitle}</dt>
                   <dd className="mt-1 text-lg font-bold">
                     <T>{family.price}</T>
                   </dd>

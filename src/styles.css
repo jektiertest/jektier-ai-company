@@ -24,7 +24,7 @@
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
  * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
+ * Colours are the eight brand colours, set once as --brand-* below.
  *
  * To add a new semantic color:
  * 1. Add the variable to :root (light value) and .dark (dark value)
@@ -32,9 +32,14 @@
  */
 
 @theme inline {
-  --font-heading: "Cairo", "Tajawal", system-ui, sans-serif;
-  --font-body: "Tajawal", system-ui, sans-serif;
-  --font-num: "Inter", "Tajawal", system-ui, sans-serif;
+  --font-heading: "Montserrat", "Cairo", system-ui, sans-serif;
+  --font-body: "Poppins", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-num: "Poppins", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-brand: "Cairo", system-ui, sans-serif;
+  --color-highlight: var(--highlight);
+  --color-ai: var(--ai);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -80,40 +85,58 @@
 :root {
   color-scheme: dark;
   --radius: 1rem;
-  --background: oklch(0.1186 0.0366 260.4);
-  --foreground: oklch(0.9591 0.0125 236.62);
-  --card: oklch(0.1582 0.0331 267.78);
-  --card-foreground: oklch(0.9591 0.0125 236.62);
+  /* Brand palette. These eight colours are the only ones on the site. */
+  --brand-bg: #070b2a;
+  --brand-card: #0f1a5c;
+  --brand-border: #1e327b;
+  --brand-accent: #2f6bff;
+  --brand-highlight: #3dd6ff;
+  --brand-ai: #a48bff;
+  --brand-cta: #ff9f43;
+  --brand-text: #f4f6ff;
+
+  --background: var(--brand-bg);
+  --foreground: var(--brand-text);
+  --card: var(--brand-card);
+  --card-foreground: var(--brand-text);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.8092 0.1388 207.17);
-  --primary-foreground: oklch(0.1186 0.0366 260.4);
-  --secondary: oklch(0.1948 0.0381 266.8);
-  --secondary-foreground: oklch(0.9591 0.0125 236.62);
-  --muted: oklch(0.1948 0.0381 266.8);
-  --muted-foreground: oklch(0.9591 0.0125 236.62 / 68%);
-  --accent: oklch(0.1948 0.0381 266.8);
-  --accent-foreground: oklch(0.9591 0.0125 236.62);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.1186 0.0366 260.4);
-  --border: oklch(0.8092 0.1388 207.17 / 16%);
-  --input: oklch(0.8092 0.1388 207.17 / 30%);
-  --ring: oklch(0.8092 0.1388 207.17);
-  --chart-1: oklch(0.8092 0.1388 207.17);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.1582 0.0331 267.78);
-  --sidebar-foreground: oklch(0.9591 0.0125 236.62);
-  --sidebar-primary: oklch(0.8092 0.1388 207.17);
-  --sidebar-primary-foreground: oklch(0.1186 0.0366 260.4);
-  --sidebar-accent: oklch(0.1948 0.0381 266.8);
-  --sidebar-accent-foreground: oklch(0.9591 0.0125 236.62);
-  --sidebar-border: oklch(0.8092 0.1388 207.17 / 16%);
-  --sidebar-ring: oklch(0.8092 0.1388 207.17);
+  --primary: var(--brand-accent);
+  --primary-foreground: var(--brand-text);
+  --secondary: var(--brand-border);
+  --secondary-foreground: var(--brand-text);
+  --muted: var(--brand-card);
+  --muted-foreground: color-mix(in srgb, var(--brand-text) 74%, transparent);
+  --accent: var(--brand-border);
+  --accent-foreground: var(--brand-text);
+  --destructive: var(--brand-cta);
+  --destructive-foreground: var(--brand-bg);
+  --border: var(--brand-border);
+  --input: var(--brand-border);
+  --ring: var(--brand-highlight);
+  --highlight: var(--brand-highlight);
+  --ai: var(--brand-ai);
+  --cta: var(--brand-cta);
+  --cta-foreground: var(--brand-bg);
+  --chart-1: var(--brand-accent);
+  --chart-2: var(--brand-highlight);
+  --chart-3: var(--brand-ai);
+  --chart-4: var(--brand-cta);
+  --chart-5: var(--brand-text);
+  --sidebar: var(--brand-card);
+  --sidebar-foreground: var(--brand-text);
+  --sidebar-primary: var(--brand-accent);
+  --sidebar-primary-foreground: var(--brand-text);
+  --sidebar-accent: var(--brand-border);
+  --sidebar-accent-foreground: var(--brand-text);
+  --sidebar-border: var(--brand-border);
+  --sidebar-ring: var(--brand-highlight);
   /* The one gradient on the site: a soft glow behind the hero headline. */
-  --hero-glow: radial-gradient(closest-side, oklch(0.8092 0.1388 207.17 / 16%), transparent);
+  --hero-glow: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--brand-accent) 26%, transparent),
+    transparent
+  );
 }
 
 @layer base {

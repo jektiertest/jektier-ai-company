@@ -31,7 +31,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-        <Container className="flex h-16 items-center justify-between gap-4">
+        <Container className="flex h-16 items-center justify-between gap-4 md:px-6">
           <Wordmark />
           <nav aria-label="الرئيسية" className="hidden items-center gap-1 lg:flex">
             {nav.map((item) => (
@@ -39,7 +39,7 @@ export function SiteHeader() {
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: true }}
-                className="inline-flex min-h-11 items-center rounded-full px-3 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground data-[status=active]:text-primary"
+                className="inline-flex min-h-11 items-center rounded-full px-3 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground data-[status=active]:bg-primary/25 data-[status=active]:text-foreground"
               >
                 {item.label}
               </Link>
@@ -67,7 +67,7 @@ export function SiteHeader() {
           aria-label={ui.menuOpen}
           className="fade-up fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background lg:hidden"
         >
-          <Container className="flex h-16 shrink-0 items-center justify-between border-b border-border">
+          <Container className="flex h-16 shrink-0 items-center justify-between border-b border-border md:px-6">
             <Wordmark />
             <button
               type="button"
@@ -87,7 +87,7 @@ export function SiteHeader() {
                   to={item.to}
                   activeOptions={{ exact: true }}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-14 items-center border-b border-border font-heading text-2xl font-bold transition-colors duration-200 data-[status=active]:text-primary"
+                  className="flex min-h-14 items-center border-b border-border font-heading text-2xl font-bold transition-colors duration-200 data-[status=active]:text-highlight"
                 >
                   {item.label}
                 </Link>

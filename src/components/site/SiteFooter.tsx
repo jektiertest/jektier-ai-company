@@ -1,16 +1,15 @@
 import { Link } from "@tanstack/react-router";
 
-import { nav, placeholders, site, ui } from "@/content/site";
+import { nav, site, ui } from "@/content/site";
 
 import { ContactDetails } from "./ContactDetails";
 import { Container } from "./Layout";
-import { Placeholder } from "./Placeholder";
 import { T } from "./Text";
 import { Wordmark } from "./Wordmark";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border pt-10 pb-28 md:pb-10">
+    <footer className="border-t border-border pt-10 pb-36 md:pb-24">
       <Container>
         <div className="grid gap-8 md:grid-cols-3">
           <div>
@@ -35,9 +34,6 @@ export function SiteFooter() {
           </nav>
           <div>
             <ContactDetails />
-            <div className="mt-3">
-              <Placeholder>{placeholders.domain}</Placeholder>
-            </div>
           </div>
         </div>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-sm text-muted-foreground">

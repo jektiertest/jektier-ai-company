@@ -7,7 +7,7 @@ import { FounderPhoto, ProjectCard } from "@/components/site/Projects";
 import { T } from "@/components/site/Text";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
 import { Button } from "@/components/ui/button";
-import { families, home, jsonLd, nav, packages, pageHead, projects, steps, ui } from "@/content/site";
+import { brand, families, home, jsonLd, nav, packages, pageHead, projects, steps, ui } from "@/content/site";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -26,7 +26,7 @@ function DetailsLink({ to }: { to: "/services" | "/pricing" | "/process" | "/abo
   return (
     <Link
       to={to}
-      className="inline-flex min-h-11 items-center gap-1.5 text-primary underline-offset-4 transition-colors duration-200 hover:underline"
+      className="inline-flex min-h-11 items-center gap-1.5 text-highlight underline-offset-4 transition-colors duration-200 hover:underline"
     >
       {ui.details}
       <ArrowLeft className="size-4" strokeWidth={1.5} aria-hidden="true" />
@@ -44,12 +44,18 @@ function Index() {
           className="hero-glow pointer-events-none absolute top-0 left-1/2 h-[420px] w-[min(900px,140vw)] -translate-x-1/2"
         />
         <Container className="relative">
+          <p dir="ltr" className="mb-4 text-right font-heading text-xs font-semibold tracking-wide text-highlight sm:text-sm">
+            {brand.englishLine}
+          </p>
           <h1 className="max-w-3xl text-[2rem] leading-[1.4] font-extrabold md:text-5xl md:leading-[1.35]">
             <T>{home.headline}</T>
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-muted-foreground md:text-xl">{home.sub}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild>
+            <Button asChild variant="cta">
+              <Link to="/contact">{ui.startCta}</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link to="/" hash="work">
                 {ui.workCta}
               </Link>
@@ -65,6 +71,9 @@ function Index() {
                 </span>
               </span>
             ))}
+          </p>
+          <p className="mt-10 border-t border-border pt-6 font-heading text-lg font-bold text-highlight md:text-xl">
+            {brand.arabicLine}
           </p>
         </Container>
       </section>
@@ -95,8 +104,13 @@ function Index() {
             const Icon = familyIcons[family.icon];
             return (
               <Card key={family.id} className="flex h-full flex-col">
-                <Icon className="size-7 text-primary" strokeWidth={1.5} aria-hidden="true" />
-                <h3 className="mt-4 text-xl font-bold">{family.name}</h3>
+                <Icon className="size-7 text-highlight" strokeWidth={1.5} aria-hidden="true" />
+                <p dir="ltr" className="mt-4 text-right">
+                  <span className="inline-block rounded-full border border-ai px-2.5 py-0.5 text-xs font-medium text-ai">
+                    {family.english}
+                  </span>
+                </p>
+                <h3 className="mt-2 text-xl font-bold">{family.name}</h3>
                 <p className="mt-2 grow text-muted-foreground">{family.get}</p>
                 <p className="mt-4 border-t border-border pt-4 font-bold">
                   <T>{family.price}</T>
@@ -118,7 +132,7 @@ function Index() {
             const Icon = whyIcons[point.icon];
             return (
               <Card key={point.title}>
-                <Icon className="size-7 text-primary" strokeWidth={1.5} aria-hidden="true" />
+                <Icon className="size-7 text-highlight" strokeWidth={1.5} aria-hidden="true" />
                 <h3 className="mt-4 text-lg font-bold">
                   <T>{point.title}</T>
                 </h3>
@@ -138,7 +152,7 @@ function Index() {
               key={step.number}
               className="flex items-start gap-4 rounded-2xl border border-border bg-card p-5 md:flex-col md:gap-3"
             >
-              <span className="num inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-primary text-lg font-bold text-primary">
+              <span className="num inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-highlight text-lg font-bold text-highlight">
                 {step.number}
               </span>
               <span className="pt-1.5 font-semibold md:pt-0">
@@ -161,7 +175,7 @@ function Index() {
               key={pkg.id}
               className="flex flex-col gap-1 border-b border-border px-5 py-4 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
             >
-              <span className={pkg.isDefault ? "text-xl font-bold text-primary" : "text-lg font-bold"}>
+              <span className={pkg.isDefault ? "text-xl font-bold" : "text-lg font-bold"}>
                 {pkg.name}
               </span>
               <span className={pkg.isDefault ? "text-lg font-bold" : "text-muted-foreground"}>

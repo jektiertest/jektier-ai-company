@@ -15,10 +15,10 @@ export function PackageCards() {
           key={pkg.id}
           className={cn(
             "flex flex-col rounded-2xl border bg-card p-5 md:p-6",
-            pkg.isDefault ? "border-primary lg:-my-3 lg:py-9" : "border-border",
+            pkg.isDefault ? "border-2 border-primary lg:-my-3 lg:py-9" : "border-border",
           )}
         >
-          <h3 className={cn("text-xl font-bold", pkg.isDefault && "text-2xl text-primary")}>{pkg.name}</h3>
+          <h3 className={cn("text-xl font-bold", pkg.isDefault && "text-2xl")}>{pkg.name}</h3>
           <p className={cn("mt-3 font-bold", pkg.isDefault ? "text-2xl" : "text-xl")}>
             <T>{pkg.price}</T>
           </p>
@@ -30,8 +30,8 @@ export function PackageCards() {
               <T>{pkg.forWhom}</T>
             </p>
           ) : null}
-          <Button asChild variant={pkg.isDefault ? "default" : "outline"} className="mt-6 w-full">
-            <Link to="/contact">{ui.contactCta}</Link>
+          <Button asChild variant={pkg.isDefault ? "cta" : "outline"} className="mt-6 w-full">
+            <Link to="/contact">{pkg.isDefault ? ui.startCta : ui.contactCta}</Link>
           </Button>
         </article>
       ))}

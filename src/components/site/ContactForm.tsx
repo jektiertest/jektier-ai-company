@@ -59,7 +59,7 @@ export function ContactForm() {
     return (
       <div className="fade-up rounded-2xl border border-border bg-card p-5 md:p-6" role="status">
         <p className="flex items-start gap-2 font-semibold">
-          <CircleCheck className="mt-1.5 size-5 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+          <CircleCheck className="mt-1.5 size-5 shrink-0 text-highlight" strokeWidth={1.5} aria-hidden="true" />
           <span>
             <T>{copy.formSuccess}</T>
           </span>

@@ -20,7 +20,7 @@ function ProcessPage() {
           {steps.map((step) => (
             <li key={step.number}>
               <Card className="flex h-full items-start gap-4">
-                <span className="num inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-primary text-xl font-bold text-primary">
+                <span className="num inline-flex size-12 shrink-0 items-center justify-center rounded-full border border-highlight text-xl font-bold text-highlight">
                   {step.number}
                 </span>
                 <div>
