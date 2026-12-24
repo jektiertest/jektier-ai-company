@@ -339,12 +339,12 @@ export function Assistant() {
             ...(pos ? { left: pos.x, top: pos.y, bottom: "auto" } : {}),
           }}
           className={cn(
-            "fixed bottom-[4.75rem] left-3 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-ai bg-card px-4 text-sm font-semibold text-foreground shadow-lg transition-colors duration-200 hover:bg-secondary md:bottom-5 md:left-4 md:size-12 md:justify-center md:px-0 min-[1680px]:left-6 min-[1680px]:w-auto min-[1680px]:px-4",
+            "fixed bottom-[5.5rem] left-3 z-30 inline-flex size-11 items-center justify-center rounded-full border border-ai bg-card text-foreground shadow-lg transition-colors duration-200 hover:bg-secondary md:bottom-5 md:left-4 min-[1680px]:left-6 min-[1680px]:w-auto min-[1680px]:gap-2 min-[1680px]:px-4",
             dragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
           <MessageSquareText className="size-5 shrink-0 text-ai" strokeWidth={1.5} aria-hidden="true" />
-          <span className="md:hidden min-[1680px]:inline">{assistant.button}</span>
+          <span className="hidden text-sm font-semibold min-[1680px]:inline">{assistant.button}</span>
         </button>
       ) : (
         <section
