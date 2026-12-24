@@ -18,4 +18,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://jektier-ai-company.lovable.app/sitemap.xml
+Sitemap: https://jektier-ai-company.pages.dev/sitemap.xml
