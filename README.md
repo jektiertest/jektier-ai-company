@@ -26,3 +26,16 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deployment
+
+- **Cloudflare Pages** (the live site): https://jektier-ai-company.pages.dev
+  Every push to `main` builds and deploys automatically through
+  `.github/workflows/deploy.yml` (GitHub Actions + `wrangler pages deploy`, project
+  `jektier-ai-company`). The build runs with `PAGES_BASE=/`, `VITE_STATIC_FORM=1` and
+  `VITE_SITE_URL=https://jektier-ai-company.pages.dev`; the two Cloudflare secrets
+  (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) live in the repo's Actions secrets.
+- **GitHub Pages** (old mirror): https://jektiertest.github.io/jektier-ai-company/
+  built from the `gh-pages` branch with `PAGES_BASE=/jektier-ai-company/`.
+
+Do not force-push or rebase `main` — it is connected to Lovable (see `AGENTS.md`).
