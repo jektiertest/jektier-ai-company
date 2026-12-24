@@ -31,8 +31,8 @@ export function ProjectCard({ project }: { project: Project }) {
       <img
         src={project.image}
         alt={project.name}
-        width={640}
-        height={400}
+        width={800}
+        height={547}
         loading="lazy"
         decoding="async"
         className="aspect-[16/10] w-full object-cover"

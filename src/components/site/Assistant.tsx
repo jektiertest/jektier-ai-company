@@ -106,8 +106,8 @@ export function Assistant() {
 
     const waypoints = [
       { x: 0, y: -14 },
-      { x: 10, y: -4 },
-      { x: -8, y: -12 },
+      { x: 10, y: -6 },
+      { x: 4, y: -12 },
     ];
     let step = 0;
 
@@ -143,6 +143,8 @@ export function Assistant() {
       const parsed = JSON.parse(saved) as { x?: number; y?: number };
       if (typeof parsed.x === "number" && typeof parsed.y === "number") {
         setPos(clampPos(parsed.x, parsed.y));
+        // A remembered spot is the visitor's choice: the assistant stays put.
+        stopped.current = true;
       }
     } catch {
       // a corrupted value is simply ignored
@@ -339,7 +341,7 @@ export function Assistant() {
             ...(pos ? { left: pos.x, top: pos.y, bottom: "auto" } : {}),
           }}
           className={cn(
-            "fixed bottom-[5.5rem] left-3 z-30 inline-flex size-11 items-center justify-center rounded-full border border-ai bg-card text-foreground shadow-lg transition-colors duration-200 hover:bg-secondary md:bottom-5 md:left-4 min-[1680px]:left-6 min-[1680px]:w-auto min-[1680px]:gap-2 min-[1680px]:px-4",
+            "fixed bottom-[9rem] left-4 z-30 inline-flex size-11 items-center justify-center rounded-full border border-ai bg-card text-foreground shadow-lg transition-colors duration-200 hover:bg-secondary md:bottom-5 md:left-4 min-[1680px]:left-6 min-[1680px]:w-auto min-[1680px]:gap-2 min-[1680px]:px-4",
             dragging ? "cursor-grabbing" : "cursor-grab",
           )}
         >
@@ -352,7 +354,7 @@ export function Assistant() {
           style={panelStyle}
           className={cn(
             "fade-up fixed z-40 flex max-h-[min(34rem,calc(100dvh-10rem))] w-[min(23rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-ai bg-card",
-            !panelStyle && "bottom-[4.75rem] left-3 md:bottom-5 md:left-4 md:max-h-[min(36rem,calc(100dvh-6rem))]",
+            !panelStyle && "bottom-[9rem] left-4 md:bottom-5 md:left-4 md:max-h-[min(36rem,calc(100dvh-6rem))]",
           )}
         >
           <header className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">

@@ -85,7 +85,7 @@ export const site = {
   whatsappNumber: "201003546212",
   email: "shazlijektier@gmail.com",
   footerLine: `موقع شغّال، وبوت يرد على عملاءك ${n(f.botHoursPerDay)} ساعة.`,
-  copyright: `© ${n(f.copyrightYear).replace(",", "")} جيكتر`,
+  copyright: `© ${n(f.copyrightYear).replace(",", "")} جيكتر · شاذلي جكتر`,
 } as const;
 
 export const placeholders = {
@@ -180,7 +180,7 @@ export const projects = [
     line: "شركة رحلات في مرسى علم، الرحلات وأسعارها على الموقع، بـ٨ لغات.",
     url: "https://shaggytours.lovable.app",
     host: "shaggytours.lovable.app",
-    image: "https://jektiertest.github.io/portfolio/shaggytours.jpg",
+    image: `${BASE}assets/works/shaggytours.webp`,
   },
   {
     id: "sasa",
@@ -188,7 +188,7 @@ export const projects = [
     line: `شركة رحلات في مرسى علم، ${n(f.sasaTrips)} رحلة بأسعارها وتوصيل من الفندق.`,
     url: "https://sasatours.shazli-manfaa.workers.dev",
     host: "sasatours.shazli-manfaa.workers.dev",
-    image: "https://jektiertest.github.io/portfolio/sasatours.jpg",
+    image: `${BASE}assets/works/sasatours.webp`,
   },
   {
     id: "limo",
@@ -196,7 +196,7 @@ export const projects = [
     line: "رحلات بحرية وسنوركلينج وسفاري صحراء ويوم شاطئ في مرسى علم، بأسعار منشورة.",
     url: "https://limotours.vercel.app",
     host: "limotours.vercel.app",
-    image: "https://jektiertest.github.io/portfolio/limotours.jpg",
+    image: `${BASE}assets/works/limotours.webp`,
   },
   {
     id: "cicco",
@@ -204,7 +204,7 @@ export const projects = [
     line: "رحلات بحرية ودلافين وسفاري صحراء ورحلات للأقصر وأسوان من مرسى علم، بأسعار مكتوبة وحجز واتساب.",
     url: "https://cicco-aswan.pages.dev",
     host: "cicco-aswan.pages.dev",
-    image: "https://jektiertest.github.io/portfolio/cicco-aswan.jpg",
+    image: `${BASE}assets/works/cicco-aswan.webp`,
   },
 ] as const;
 
@@ -468,6 +468,7 @@ const followUp = `${n(f.followUpMonths)} شهور`;
 const replyTime = `${n(f.replyHours)} ساعة`;
 
 export const copy = {
+  duration: "بنبعت عرض مكتوب في ٢٤ ساعة، والمدة بتتحدد في العرض حسب حجم الشغل.",
   replyLine: `هرد عليك بعرض مكتوب في ${replyTime}.`,
   closing: `ابعتلي اسم نشاطك ولينك صفحتك، وأرد عليك بعرض مكتوب في ${replyTime}.`,
   formSuccess: `وصلني. هرد عليك بعرض مكتوب في ${replyTime}.`,
@@ -522,7 +523,7 @@ export const home = {
     { icon: "clock", title: `${followUp} متابعة بعد التسليم.`, text: "مش بنسلّم وبنختفي." },
   ],
   founder:
-    "أنا شاذلي، مؤسس جيكتر، من الغردقة. ببني مواقع وبوتات للشركات الصغيرة، وكل حاجة في صفحة الأعمال دي شغلي أنا.",
+    "أنا شاذلي جكتر، مؤسس جيكتر، من الغردقة. ببني مواقع وبوتات للشركات الصغيرة، وكل حاجة في صفحة الأعمال دي شغلي أنا.",
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -598,6 +599,7 @@ export const assistant = {
   button: "اسأل عن خدمة أو سعر",
   greeting: "اسألني عن أي خدمة أو سعر، أو قوللي نشاطك وأنا أقولك تبدأ منين.",
   fallback: "مش متأكد من ده. كلمنا على واتساب وهنرد عليك.",
+  polite: "مش هقدر أرد على السؤال ده. تحب أساعدك في حاجة عن الشغل؟ أو كلّمنا على واتساب.",
   inputPlaceholder: "اكتب سؤالك",
   send: "ابعت",
   listen: "اسمع الرد",
@@ -694,7 +696,8 @@ export const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: site.brand,
-  alternateName: site.brandAr,
+  alternateName: "Shazli Jektier",
+  founder: { "@type": "Person", name: "شاذلي جكتر", alternateName: "Shazli Jektier" },
   description: seo.home.description,
   url: site.baseUrl,
   image: site.ogImage,

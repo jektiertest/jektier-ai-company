@@ -42,6 +42,17 @@ export function answer(question: string): AssistantReply {
 
   const has = (...words: string[]) => words.some((w) => q.includes(normalize(w)));
 
+  // Religion, politics, country comparisons and abuse are never answered:
+  // one polite line, then WhatsApp.
+  if (
+    has(
+      "دين", "اسلام", "مسيح", "يهود", "مسلم", "صلاه", "صوم", "ربنا", "سياسه", "رئيس", "حكومه",
+      "بلد", "بلاد", "افضل من", "احسن من", "وحش", "غبي", "اهبل", "خرا", "تافه", "لعن", "سبك",
+    )
+  ) {
+    return reply(assistant.polite, true);
+  }
+
   // Rules and ownership
   if (has("ضمان", "ترتيب")) return reply(rules.noGoogleGuarantee);
   if (has("دومين", "استضافه", "داخل في السعر", "بتشمل", "يشمل", "رسوم")) return reply(rules.notIncluded);
@@ -60,9 +71,17 @@ export function answer(question: string): AssistantReply {
     );
   }
 
-  // Contact
-  if (has("رقم", "تواصل", "ايميل", "عنوان", "فين", "مكان", "اكلمك", "اكلمكم")) {
-    return reply(`${site.location}. ${copy.replyLine}`, true);
+  // Duration
+  if (has("مده التنفيذ", "مده", "وقت قد ايه", "كام يوم", "كام اسبوع", "كام شهر", "امتي تسلم", "تسليم")) {
+    return reply(copy.duration);
+  }
+
+  // Email, then the rest of the contact details
+  if (has("ايميل", "ايميلك", "ايميلكم", "بريد", "ميل")) {
+    return reply(`الإيميل: ${site.email}`, true);
+  }
+  if (has("رقم", "تواصل", "عنوان", "فين", "مكان", "اكلمك", "اكلمكم")) {
+    return reply(`${copy.replyLine}\nالإيميل: ${site.email}\nواتساب: +${site.whatsappNumber}`, true);
   }
 
   const matchedPackages = packages.filter((p) => p.keywords.some((k) => q.includes(normalize(k))));

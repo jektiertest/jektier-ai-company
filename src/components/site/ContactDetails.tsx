@@ -12,7 +12,7 @@ export function ContactDetails({ showLocation = false }: { showLocation?: boolea
         <MessageCircle className="size-4 shrink-0 text-highlight" strokeWidth={1.5} aria-hidden="true" />
         <span className="text-muted-foreground">{ui.whatsappLabel}:</span>
         <a
-          className="num underline-offset-4 hover:underline"
+          className="num inline-flex min-h-11 items-center underline-offset-4 hover:underline"
           href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
@@ -24,7 +24,11 @@ export function ContactDetails({ showLocation = false }: { showLocation?: boolea
         <Mail className="size-4 shrink-0 text-highlight" strokeWidth={1.5} aria-hidden="true" />
         <span className="text-muted-foreground">{ui.emailLabel}:</span>
         {site.email ? (
-          <a className="underline-offset-4 hover:underline" dir="ltr" href={`mailto:${site.email}`}>
+          <a
+            className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+            dir="ltr"
+            href={`mailto:${site.email}`}
+          >
             {site.email}
           </a>
         ) : (
