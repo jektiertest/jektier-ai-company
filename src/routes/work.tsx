@@ -15,7 +15,7 @@ function WorkPage() {
     <>
       <PageTitle title={nav[1].label} />
       <Section>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 min-[900px]:grid-cols-3 min-[1280px]:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3 xl:grid-cols-4">
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
