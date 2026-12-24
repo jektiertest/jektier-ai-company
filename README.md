@@ -35,7 +35,7 @@ npm run dev
   `jektier-ai-company`). The build runs with `PAGES_BASE=/`, `VITE_STATIC_FORM=1` and
   `VITE_SITE_URL=https://jektier-ai-company.pages.dev`; the two Cloudflare secrets
   (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) live in the repo's Actions secrets.
-- **GitHub Pages** (old mirror): https://jektiertest.github.io/jektier-ai-company/
-  built from the `gh-pages` branch with `PAGES_BASE=/jektier-ai-company/`.
+`https://jektier-ai-company.pages.dev` is the only official address for this site.
+Older copies of it have been taken down on purpose; do not republish or link them.
 
 Do not force-push or rebase `main` — it is connected to Lovable (see `AGENTS.md`).
