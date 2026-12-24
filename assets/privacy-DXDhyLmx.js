@@ -1,0 +1,1 @@
+import{R as e,i as t,r as n,w as r}from"./Layout-CDKrNTf8.js";var i=e();function a(){return(0,i.jsxs)(i.Fragment,{children:[(0,i.jsx)(n,{title:r.title}),(0,i.jsx)(t,{children:(0,i.jsx)(`div`,{className:`max-w-2xl space-y-5 text-lg`,children:r.paragraphs.map(e=>(0,i.jsx)(`p`,{children:e},e))})})]})}export{a as component};
