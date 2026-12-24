@@ -20,7 +20,7 @@ function ServicesPage() {
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           {families.map((family) => (
             <Card key={family.id} className="flex h-full flex-col">
-              <p dir="ltr" className="text-right">
+              <p>
                 <span className="inline-block rounded-full border border-ai px-2.5 py-0.5 text-xs font-medium text-ai">
                   {family.english}
                 </span>

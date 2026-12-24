@@ -1,6 +1,14 @@
 import { useLocation } from "@tanstack/react-router";
 import { MessageSquareText, Mic, Send, Volume2, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type PointerEvent as ReactPointerEvent,
+} from "react";
 
 import { assistant, whatsappMessages } from "@/content/site";
 import { answer } from "@/lib/assistant";
@@ -60,6 +68,150 @@ export function Assistant() {
   const nextId = useRef(1);
   const listEnd = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+
+  // The floating button can be dragged anywhere; the visitor's spot is remembered.
+  const WIDGET = 56;
+  const STORAGE_KEY = "jektier-assistant-pos";
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
+  const [panelStyle, setPanelStyle] = useState<CSSProperties | undefined>(undefined);
+  const [dragging, setDragging] = useState(false);
+  const dragged = useRef(false);
+  const drag = useRef<{ startX: number; startY: number; originX: number; originY: number; moved: boolean } | null>(
+    null,
+  );
+
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const moves = useRef(0);
+  const stopped = useRef(false);
+  const lastScroll = useRef(0);
+
+  // 16px from every edge, clear of the header and of the sticky mobile bar.
+  const clampPos = (x: number, y: number) => {
+    const edge = 16;
+    const bottomInset = window.innerWidth < 768 ? 96 : edge;
+    const maxX = Math.max(edge, window.innerWidth - WIDGET - edge);
+    const maxY = Math.max(72, window.innerHeight - WIDGET - bottomInset);
+    return { x: Math.min(Math.max(edge, x), maxX), y: Math.min(Math.max(72, y), maxY) };
+  };
+
+  // A quiet drift between a few nearby spots: first move after 6s, then one every 10s,
+  // three at most. It stops for good the moment the visitor touches it, and never runs
+  // while the panel is open, the page is scrolling, a field is focused, the tab is hidden,
+  // or the visitor asked the system for reduced motion.
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(query.matches);
+    if (query.matches) return;
+
+    const waypoints = [
+      { x: 0, y: -14 },
+      { x: 10, y: -4 },
+      { x: -8, y: -12 },
+    ];
+    let step = 0;
+
+    const move = () => {
+      if (stopped.current || moves.current >= 3) return;
+      if (document.hidden) return;
+      if (Date.now() - lastScroll.current < 2000) return;
+      const active = document.activeElement;
+      if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA")) return;
+      step = (step + 1) % waypoints.length;
+      moves.current += 1;
+      setOffset(waypoints[step]);
+    };
+
+    const first = window.setTimeout(move, 6000);
+    const every = window.setInterval(move, 10000);
+    const onScroll = () => {
+      lastScroll.current = Date.now();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(every);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (!saved) return;
+      const parsed = JSON.parse(saved) as { x?: number; y?: number };
+      if (typeof parsed.x === "number" && typeof parsed.y === "number") {
+        setPos(clampPos(parsed.x, parsed.y));
+      }
+    } catch {
+      // a corrupted value is simply ignored
+    }
+  }, []);
+
+  // Keep the panel next to wherever the button was dropped, inside the viewport.
+  useEffect(() => {
+    if (!open || !pos) {
+      setPanelStyle(undefined);
+      return;
+    }
+    const width = Math.min(368, window.innerWidth - 24);
+    const left = Math.min(Math.max(8, pos.x), Math.max(8, window.innerWidth - width - 8));
+    const roomAbove = pos.y;
+    const style: CSSProperties =
+      roomAbove > 320
+        ? { left, bottom: Math.max(8, window.innerHeight - pos.y + 8), width }
+        : { left, top: pos.y + WIDGET + 8, width };
+    setPanelStyle(style);
+  }, [open, pos]);
+
+  function onPointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
+    stopped.current = true;
+    const rect = event.currentTarget.getBoundingClientRect();
+    drag.current = {
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: rect.left,
+      originY: rect.top,
+      moved: false,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function onPointerMove(event: ReactPointerEvent<HTMLButtonElement>) {
+    const state = drag.current;
+    if (!state) return;
+    const dx = event.clientX - state.startX;
+    const dy = event.clientY - state.startY;
+    if (!state.moved && Math.hypot(dx, dy) < 6) return;
+    state.moved = true;
+    setDragging(true);
+    setPos(clampPos(state.originX + dx, state.originY + dy));
+  }
+
+  function onPointerUp(event: ReactPointerEvent<HTMLButtonElement>) {
+    const state = drag.current;
+    drag.current = null;
+    setDragging(false);
+    if (!state?.moved) return;
+    dragged.current = true;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const next = clampPos(rect.left, rect.top);
+    setPos(next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // storage can be blocked; the position just is not remembered
+    }
+  }
+
+  function onButtonClick() {
+    if (dragged.current) {
+      dragged.current = false;
+      return;
+    }
+    setOpen(true);
+  }
 
   // Feature detection runs in the browser only; unsupported controls are simply not rendered.
   useEffect(() => {
@@ -172,9 +324,24 @@ export function Assistant() {
       {!open ? (
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={onButtonClick}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
           aria-label={assistant.button}
-          className="fixed bottom-[4.75rem] left-3 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-ai bg-card px-4 text-sm font-semibold text-foreground transition-colors duration-200 hover:bg-secondary md:bottom-5 md:left-4 md:size-12 md:justify-center md:px-0 min-[1680px]:left-6 min-[1680px]:w-auto min-[1680px]:px-4"
+          title={assistant.button}
+          style={{
+            touchAction: "none",
+            transform: `translate3d(${offset.x}px, ${offset.y}px, 0)`,
+            transition: reducedMotion ? "none" : "transform 700ms ease-in-out",
+            willChange: "transform",
+            ...(pos ? { left: pos.x, top: pos.y, bottom: "auto" } : {}),
+          }}
+          className={cn(
+            "fixed bottom-[4.75rem] left-3 z-30 inline-flex min-h-11 items-center gap-2 rounded-full border border-ai bg-card px-4 text-sm font-semibold text-foreground shadow-lg transition-colors duration-200 hover:bg-secondary md:bottom-5 md:left-4 md:size-12 md:justify-center md:px-0 min-[1680px]:left-6 min-[1680px]:w-auto min-[1680px]:px-4",
+            dragging ? "cursor-grabbing" : "cursor-grab",
+          )}
         >
           <MessageSquareText className="size-5 shrink-0 text-ai" strokeWidth={1.5} aria-hidden="true" />
           <span className="md:hidden min-[1680px]:inline">{assistant.button}</span>
@@ -182,7 +349,11 @@ export function Assistant() {
       ) : (
         <section
           aria-label={assistant.title}
-          className="fade-up fixed bottom-[4.75rem] left-3 z-40 flex max-h-[min(34rem,calc(100dvh-10rem))] w-[min(23rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-ai bg-card md:bottom-5 md:left-4 md:max-h-[min(36rem,calc(100dvh-6rem))]"
+          style={panelStyle}
+          className={cn(
+            "fade-up fixed z-40 flex max-h-[min(34rem,calc(100dvh-10rem))] w-[min(23rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-ai bg-card",
+            !panelStyle && "bottom-[4.75rem] left-3 md:bottom-5 md:left-4 md:max-h-[min(36rem,calc(100dvh-6rem))]",
+          )}
         >
           <header className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
             <h2 className="text-base font-bold">{assistant.title}</h2>

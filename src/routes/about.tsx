@@ -16,7 +16,7 @@ function AboutPage() {
     <>
       <PageTitle title={nav[5].label} />
       <Section>
-        <div className="grid items-center gap-8 md:grid-cols-[280px_minmax(0,1fr)] md:gap-12">
+        <div className="grid items-center gap-8">
           <FounderPhoto />
           <div className="max-w-2xl">
             <p className="text-xl leading-loose">{home.founder}</p>

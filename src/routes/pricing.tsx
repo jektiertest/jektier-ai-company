@@ -2,10 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Closing } from "@/components/site/Closing";
 import { PageTitle, Section, SectionTitle } from "@/components/site/Layout";
-import { Placeholder } from "@/components/site/Placeholder";
 import { PackageCards, PriceTable } from "@/components/site/Pricing";
 import { T } from "@/components/site/Text";
-import { monthlyItems, nav, pageHead, placeholders, pricingPage, rulesList, services } from "@/content/site";
+import { monthlyItems, nav, pageHead, pricingPage, rulesList, services } from "@/content/site";
 
 export const Route = createFileRoute("/pricing")({
   staticData: { sitemap: true },
@@ -38,9 +37,6 @@ function PricingPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-4">
-              <Placeholder>{placeholders.currency}</Placeholder>
-            </div>
           </div>
         </div>
       </Section>

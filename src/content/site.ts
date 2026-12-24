@@ -1,6 +1,12 @@
 // The single source of truth for the site: copy, prices, links and the project list.
 // Every page and the assistant read from here. No price or figure is typed anywhere else.
 
+// Build-time paths: on GitHub Pages the site lives under a sub-path, so assets are
+// resolved from Vite's BASE_URL instead of a hard-coded leading slash.
+const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
+const BASE = env.BASE_URL ?? "/";
+const SITE_URL = env.VITE_SITE_URL ?? "https://jektier-ai-company.lovable.app";
+
 const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
 
 /** 7500 -> "٧,٥٠٠" */
@@ -69,15 +75,15 @@ const perMonth = (a: number) => `${n(a)} ${egp} ${monthly}`;
 export const site = {
   brand: "JEKTIER",
   brandAr: "جيكتر",
-  baseUrl: "https://jektier-ai-company.lovable.app",
-  ogImage: "https://jektier-ai-company.lovable.app/og-image.png",
-  logoGear: "/assets/logo-gear-96.png",
-  logoFull: "/assets/logo-jektier-720.png",
+  baseUrl: SITE_URL,
+  ogImage: `${SITE_URL}/og-image.png`,
+  logoGear: `${BASE}assets/logo-gear-96.png`,
+  logoFull: `${BASE}assets/logo-jektier-720.png`,
   location: "الغردقة، مصر",
   workArea: "الغردقة، البحر الأحمر، ومصر كلها ريموت.",
   // Owner fills these. Empty means the placeholder chip is shown instead.
   whatsappNumber: "201003546212",
-  email: "",
+  email: "shazlijektier@gmail.com",
   footerLine: `موقع شغّال، وبوت يرد على عملاءك ${n(f.botHoursPerDay)} ساعة.`,
   copyright: `© ${n(f.copyrightYear).replace(",", "")} جيكتر`,
 } as const;
@@ -121,7 +127,7 @@ export function leadWhatsappMessage(lead: {
 // ---------------------------------------------------------------------------
 export const nav = [
   { to: "/", label: "الرئيسية" },
-  { to: "/work", label: "الأعمال" },
+  { to: "/work", label: "أعمالنا" },
   { to: "/services", label: "الخدمات" },
   { to: "/pricing", label: "الأسعار" },
   { to: "/process", label: "طريقة العمل" },
@@ -171,23 +177,34 @@ export const projects = [
   {
     id: "shaggy",
     name: "شاجي تورز",
-    line: "شركة رحلات في مرسى علم، والرحلات وأسعارها على الموقع.",
+    line: "شركة رحلات في مرسى علم، الرحلات وأسعارها على الموقع، بـ٨ لغات.",
     url: "https://shaggytours.lovable.app",
     host: "shaggytours.lovable.app",
+    image: "https://jektiertest.github.io/portfolio/shaggytours.jpg",
   },
   {
     id: "sasa",
     name: "ساسا تورز",
-    line: `شركة رحلات في مرسى علم. ${n(f.sasaTrips)} رحلة بأسعارها، وكل رحلة بتوصيل من الفندق.`,
+    line: `شركة رحلات في مرسى علم، ${n(f.sasaTrips)} رحلة بأسعارها وتوصيل من الفندق.`,
     url: "https://sasatours.shazli-manfaa.workers.dev",
     host: "sasatours.shazli-manfaa.workers.dev",
+    image: "https://jektiertest.github.io/portfolio/sasatours.jpg",
   },
   {
     id: "limo",
     name: "ليمّو تورز",
-    line: "رحلات بحرية وسنوركلينج وسفاري صحراء ويوم شاطئ في مرسى علم، بأسعار منشورة وتوصيل من الفندق.",
-    url: "https://limotours.shazli-manfaa.workers.dev",
-    host: "limotours.shazli-manfaa.workers.dev",
+    line: "رحلات بحرية وسنوركلينج وسفاري صحراء ويوم شاطئ في مرسى علم، بأسعار منشورة.",
+    url: "https://limotours.vercel.app",
+    host: "limotours.vercel.app",
+    image: "https://jektiertest.github.io/portfolio/limotours.jpg",
+  },
+  {
+    id: "cicco",
+    name: "Cioco Aswan",
+    line: "رحلات بحرية ودلافين وسفاري صحراء ورحلات للأقصر وأسوان من مرسى علم، بأسعار مكتوبة وحجز واتساب.",
+    url: "https://cicco-aswan.pages.dev",
+    host: "cicco-aswan.pages.dev",
+    image: "https://jektiertest.github.io/portfolio/cicco-aswan.jpg",
   },
 ] as const;
 
@@ -295,17 +312,17 @@ export const families = [
   {
     id: "site",
     icon: "site",
-    name: "موقع أو واجهة",
-    english: "Digital Systems",
+    name: "صفحة هبوط أو موقع كامل",
+    english: "أنظمة رقمية",
     problem: "عميلك بيسأل عن الأسعار والمواعيد على واتساب، ومفيش صفحة تبعتهاله.",
     get: "صفحة هبوط أو موقع كامل أو متجر أو نظام حجز. سريع، على الموبايل، وبيستقبل الطلبات فعلًا.",
-    price: from(f.landing),
+    price: `صفحة هبوط من ${fixed(f.landing)} · الموقع الكامل من ${n(f.siteFrom)} ${egp}`,
   },
   {
     id: "bot",
     icon: "bot",
     name: "بوت ومساعد ذكي",
-    english: "AI Solutions",
+    english: "حلول ذكية",
     problem: "نفس الأسئلة بتتكرر كل يوم، وإنت بترد بإيدك، وبعد نص الليل محدش بيرد.",
     get: "بوت بيرد من معلوماتك المعتمدة، بالعربي، وبيحوّل الحالة المهمة لك.",
     price: `من ${fixedPlusMonthly(f.bot, f.botMonthly)}`,
@@ -314,7 +331,7 @@ export const families = [
     id: "automation",
     icon: "automation",
     name: "أتمتة وربط",
-    english: "Automation Systems",
+    english: "أنظمة أتمتة",
     problem: "الطلبات بتتنقل بإيدك بين واتساب والشيت والإيميل، وبتتوه.",
     get: "الفورم والواتساب والشيت والإيميل بيتكلموا مع بعض بدل النقل اليدوي.",
     price: from(f.automationFrom),
@@ -479,7 +496,7 @@ export const processPage = {
 // Home
 // ---------------------------------------------------------------------------
 export const brand = {
-  englishLine: "Your Business Has a Problem. We Build the Digital Solution.",
+  englishLine: "حلول رقمية للشركات الصغيرة",
   arabicLine: "حلول ذكية لأعمالك، وأنظمة تعمل بكفاءة.",
 } as const;
 
@@ -554,6 +571,7 @@ export const form = {
   submit: "ابعت الطلب",
   sending: "بيتبعت...",
   sendOnWhatsapp: "ابعت نفس البيانات على واتساب",
+  staticSent: "طلبك اتجهّز على واتساب. ابعته من هناك وهرد عليك بعرض مكتوب في ٢٤ ساعة.",
   errors: {
     name: "اكتب اسمك.",
     whatsapp: "اكتب رقم واتساب صحيح، أرقام وعلامة + بس.",
@@ -622,7 +640,7 @@ export const seo = {
   },
   work: {
     title: "الأعمال | جيكتر",
-    description: "تلات مواقع شغالة من شغل جيكتر: شاجي تورز، ساسا تورز، وليمّو تورز. افتحها وجرّبها بنفسك.",
+    description: "أربع مواقع شغالة من شغل جيكتر: شاجي تورز، ساسا تورز، ليمّو تورز، وCioco Aswan. افتحها وجرّبها بنفسك.",
   },
   services: {
     title: "الخدمات | جيكتر",

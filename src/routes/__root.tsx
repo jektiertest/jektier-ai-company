@@ -19,6 +19,8 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { seo, site, ui } from "@/content/site";
 
+const BASE = (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.BASE_URL ?? "/";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -105,9 +107,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
-      { rel: "icon", href: "/icon-192.png", type: "image/png", sizes: "192x192" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "icon", href: `${BASE}favicon.png`, type: "image/png" },
+      { rel: "icon", href: `${BASE}icon-192.png`, type: "image/png", sizes: "192x192" },
+      { rel: "apple-touch-icon", href: `${BASE}apple-touch-icon.png` },
     ],
   }),
   shellComponent: RootShell,

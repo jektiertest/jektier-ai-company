@@ -1,9 +1,8 @@
 import { ExternalLink } from "lucide-react";
 
-import { placeholders, projects, ui } from "@/content/site";
+import { projects, ui } from "@/content/site";
 
 import { Card } from "./Layout";
-import { Placeholder } from "./Placeholder";
 import { T } from "./Text";
 
 type Project = (typeof projects)[number];
@@ -18,39 +17,39 @@ export function ProjectLink({ project }: { project: Project }) {
     >
       <ExternalLink className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       <span>{ui.openSite}</span>
-      <span dir="ltr" className="text-sm break-all text-muted-foreground">
+      <span dir="ltr" className="text-sm break-words [overflow-wrap:anywhere] text-muted-foreground">
         {project.host}
       </span>
     </a>
   );
 }
 
+/** One project card: image, name, a single line, and the link that opens it. */
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <Card className="flex h-full flex-col">
-      <h3 className="text-xl font-bold">{project.name}</h3>
-      <p className="mt-2 mb-4 grow text-muted-foreground">
-        <T>{project.line}</T>
-      </p>
-      <ProjectLink project={project} />
+    <Card className="flex h-full flex-col overflow-hidden p-0">
+      <img
+        src={project.image}
+        alt={project.name}
+        width={640}
+        height={400}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[16/10] w-full object-cover"
+      />
+      <div className="flex grow flex-col p-5 md:p-6">
+        <h3 className="text-xl font-bold">{project.name}</h3>
+        <p className="mt-2 mb-4 grow text-muted-foreground">
+          <T>{project.line}</T>
+        </p>
+        <ProjectLink project={project} />
+      </div>
     </Card>
   );
 }
 
-/** An empty phone frame, waiting for the owner's screenshot. */
-export function PhoneFrame() {
-  return (
-    <div className="flex aspect-[9/19] w-[220px] max-w-full items-center justify-center rounded-[28px] border border-border bg-card p-4">
-      <Placeholder>{placeholders.screenshots}</Placeholder>
-    </div>
-  );
-}
-
-/** An empty frame for the founder's photo. */
+/** The founder's photo frame is hidden until the owner sends the real photo.
+ *  No stock photo and no invented image goes here. */
 export function FounderPhoto() {
-  return (
-    <div className="flex aspect-square w-full max-w-[280px] items-center justify-center rounded-2xl border border-border bg-card p-4">
-      <Placeholder>{placeholders.founderPhoto}</Placeholder>
-    </div>
-  );
+  return null;
 }

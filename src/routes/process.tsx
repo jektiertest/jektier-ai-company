@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { Card, PageTitle, Section } from "@/components/site/Layout";
-import { Placeholder } from "@/components/site/Placeholder";
 import { T } from "@/components/site/Text";
-import { nav, pageHead, placeholders, processPage, steps } from "@/content/site";
+import { nav, pageHead, processPage, steps } from "@/content/site";
 
 export const Route = createFileRoute("/process")({
   staticData: { sitemap: true },
@@ -38,13 +37,7 @@ function ProcessPage() {
       </Section>
 
       <Section className="border-t border-border">
-        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-          <Card>
-            <h2 className="text-xl font-bold">{processPage.notHappyTitle}</h2>
-            <div className="mt-3">
-              <Placeholder>{placeholders.notHappy}</Placeholder>
-            </div>
-          </Card>
+        <div className="grid max-w-2xl gap-4">
           <Card>
             <h2 className="text-xl font-bold">{processPage.ownershipTitle}</h2>
             <p className="mt-3 text-muted-foreground">{processPage.ownership}</p>

@@ -5,12 +5,17 @@ import { CircleAlert, CircleCheck } from "lucide-react";
 import { useId, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
-import { copy, form, leadWhatsappMessage } from "@/content/site";
+import { copy, form, leadWhatsappMessage, whatsappLink } from "@/content/site";
 import { cleanWhatsapp, WHATSAPP_PATTERN } from "@/lib/lead-schema";
 import { submitLead } from "@/lib/leads.functions";
 
 import { T } from "./Text";
 import { WhatsAppButton } from "./WhatsAppButton";
+
+// Static hosting (GitHub Pages) has no server to save a lead, so the form hands the
+// same request to WhatsApp instead of failing. Set at build time by the Pages build.
+const STATIC_FORM = (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+  ?.VITE_STATIC_FORM === "1";
 
 const fieldClass =
   "mt-1.5 block min-h-11 w-full rounded-xl border border-input bg-background px-4 py-2.5 text-base text-foreground transition-colors duration-200 placeholder:text-muted-foreground focus-visible:border-primary";
@@ -28,7 +33,7 @@ export function ContactForm() {
   const [note, setNote] = useState("");
   const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<"idle" | "saved" | "failed">("idle");
+  const [status, setStatus] = useState<"idle" | "saved" | "failed" | "whatsapp">("idle");
 
   const mutation = useMutation({
     mutationFn: save,
@@ -52,7 +57,31 @@ export function ContactForm() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
     setStatus("idle");
+    if (STATIC_FORM) {
+      window.open(whatsappLink(leadWhatsappMessage(details)), "_blank", "noopener,noreferrer");
+      setStatus("whatsapp");
+      return;
+    }
     mutation.mutate({ data: { ...details, page: pathname, ...(website ? { website } : {}) } });
+  }
+
+  if (status === "whatsapp") {
+    return (
+      <div className="fade-up rounded-2xl border border-border bg-card p-5 md:p-6" role="status">
+        <p className="flex items-start gap-2 font-semibold">
+          <CircleCheck className="mt-1.5 size-5 shrink-0 text-highlight" strokeWidth={1.5} aria-hidden="true" />
+          <span>
+            <T>{form.staticSent}</T>
+          </span>
+        </p>
+        <WhatsAppButton
+          className="mt-4 w-full sm:w-auto"
+          variant="outline"
+          label={form.sendOnWhatsapp}
+          message={leadWhatsappMessage(details)}
+        />
+      </div>
+    );
   }
 
   if (status === "saved") {

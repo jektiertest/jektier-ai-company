@@ -44,7 +44,7 @@ function Index() {
           className="hero-glow pointer-events-none absolute top-0 left-1/2 h-[420px] w-[min(900px,140vw)] -translate-x-1/2"
         />
         <Container className="relative">
-          <p dir="ltr" className="mb-4 text-right font-heading text-xs font-semibold tracking-wide text-highlight sm:text-sm">
+          <p className="mb-4 font-heading text-sm font-semibold tracking-wide text-highlight sm:text-base">
             {brand.englishLine}
           </p>
           <h1 className="max-w-3xl text-[2rem] leading-[1.4] font-extrabold md:text-5xl md:leading-[1.35]">
@@ -81,7 +81,7 @@ function Index() {
       {/* Work */}
       <Section id="work" className="border-t border-border">
         <SectionTitle>{label("/work")}</SectionTitle>
-        <div className="grid gap-4 md:grid-cols-3 md:gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6 min-[900px]:grid-cols-3 min-[1280px]:grid-cols-4">
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
@@ -105,7 +105,7 @@ function Index() {
             return (
               <Card key={family.id} className="flex h-full flex-col">
                 <Icon className="size-7 text-highlight" strokeWidth={1.5} aria-hidden="true" />
-                <p dir="ltr" className="mt-4 text-right">
+                <p className="mt-4">
                   <span className="inline-block rounded-full border border-ai px-2.5 py-0.5 text-xs font-medium text-ai">
                     {family.english}
                   </span>
