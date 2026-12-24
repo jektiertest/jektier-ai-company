@@ -74,7 +74,7 @@ const perMonth = (a: number) => `${n(a)} ${egp} ${monthly}`;
 // ---------------------------------------------------------------------------
 export const site = {
   brand: "JEKTIER",
-  brandAr: "جيكتر",
+  brandAr: "جيكتير",
   baseUrl: SITE_URL,
   ogImage: `${SITE_URL}/og-image.png`,
   logoGear: `${BASE}assets/logo-gear-96.png`,
@@ -85,7 +85,7 @@ export const site = {
   whatsappNumber: "201003546212",
   email: "shazlijektier@gmail.com",
   footerLine: `موقع شغّال، وبوت يرد على عملاءك ${n(f.botHoursPerDay)} ساعة.`,
-  copyright: `© ${n(f.copyrightYear).replace(",", "")} جيكتر · شاذلي جكتر`,
+  copyright: `© ${n(f.copyrightYear).replace(",", "")} جيكتير · شازلي جيكتير`,
 } as const;
 
 export const placeholders = {
@@ -97,9 +97,9 @@ export const placeholders = {
 } as const;
 
 export const whatsappMessages = {
-  general: "أهلًا جيكتر، عايز أسأل عن موقع وبوت لنشاطي.",
-  notFound: "أهلًا جيكتر، مش لاقي اللي بدور عليه في صفحة الخدمات.",
-  assistant: "أهلًا جيكتر، عندي سؤال عن خدمة أو سعر.",
+  general: "أهلًا جيكتير، عايز أسأل عن موقع وبوت لنشاطي.",
+  notFound: "أهلًا جيكتير، مش لاقي اللي بدور عليه في صفحة الخدمات.",
+  assistant: "أهلًا جيكتير، عندي سؤال عن خدمة أو سعر.",
 } as const;
 
 export function whatsappLink(message: string = whatsappMessages.general): string {
@@ -113,7 +113,7 @@ export function leadWhatsappMessage(lead: {
   note?: string;
 }): string {
   const lines = [
-    "أهلًا جيكتر، ده طلبي:",
+    "أهلًا جيكتير، ده طلبي:",
     `الاسم: ${lead.name}`,
     `رقم واتساب: ${lead.whatsapp}`,
     `نشاطي: ${lead.business}`,
@@ -131,7 +131,7 @@ export const nav = [
   { to: "/services", label: "الخدمات" },
   { to: "/pricing", label: "الأسعار" },
   { to: "/process", label: "طريقة العمل" },
-  { to: "/about", label: "عن جيكتر" },
+  { to: "/about", label: "عن جيكتير" },
   { to: "/contact", label: "تواصل" },
 ] as const;
 
@@ -148,7 +148,7 @@ export const ui = {
   emailLabel: "الإيميل",
   menuOpen: "افتح القائمة",
   menuClose: "اقفل القائمة",
-  whyTitle: "ليه جيكتر",
+  whyTitle: "ليه جيكتير",
   problemTitle: "المشكلة",
   getTitle: "اللي بتاخده",
   priceTitle: "السعر",
@@ -165,7 +165,7 @@ export const ui = {
 // ---------------------------------------------------------------------------
 export const positioning = {
   oneSentence:
-    "جيكتر بتبني لك موقع وبوت ذكي يرد على عملاءك ويستقبل طلباتهم، بسعر معلن قبل ما تدفع، والحسابات باسمك.",
+    "جيكتير بتبني لك موقع وبوت ذكي يرد على عملاءك ويستقبل طلباتهم، بسعر معلن قبل ما تدفع، والحسابات باسمك.",
   audience:
     "صاحب نشاط بيستقبل طلبات على واتساب وفيسبوك وبيرد بإيده. تورز ومراكز غوص ومطاعم ومحلات وتجار جملة. الأول في الغردقة والبحر الأحمر، وبعدها أي حد في مصر بيشتغل ريموت.",
 } as const;
@@ -523,14 +523,14 @@ export const home = {
     { icon: "clock", title: `${followUp} متابعة بعد التسليم.`, text: "مش بنسلّم وبنختفي." },
   ],
   founder:
-    "أنا شاذلي جكتر، مؤسس جيكتر، من الغردقة. ببني مواقع وبوتات للشركات الصغيرة، وكل حاجة في صفحة الأعمال دي شغلي أنا.",
+    "أنا شازلي جيكتير، مؤسس جيكتير، من الغردقة. ببني مواقع وبوتات للشركات الصغيرة، وكل حاجة في صفحة الأعمال دي شغلي أنا.",
 } as const;
 
 // ---------------------------------------------------------------------------
 // About
 // ---------------------------------------------------------------------------
 export const about = {
-  notTitle: "اللي جيكتر مش بيعمله",
+  notTitle: "اللي جيكتير مش بيعمله",
   not: [
     "مش وكالة سوشيال ميديا، ومش بتبيع منشورات وإدارة صفحات.",
     "مش مكتب ظهور على Google. ده خدمة واحدة، مش هوية الشركة.",
@@ -597,7 +597,7 @@ export const privacy = {
 // ---------------------------------------------------------------------------
 export const assistant = {
   button: "اسأل عن خدمة أو سعر",
-  greeting: "أهلًا بك في جيكتر. اسألني عن أي خدمة أو سعر، أو قوللي نوع نشاطك وأنا أقولك تبدأ منين.",
+  greeting: "أهلًا بك في جيكتير. اسألني عن أي خدمة أو سعر، أو قوللي نوع نشاطك وأنا أقولك تبدأ منين.",
   fallback: "مش متأكد من الإجابة دي. لو تحب، كلّمنا على واتساب وهنرد عليك بنفسنا.",
   polite: "مش هقدر أرد على السؤال ده. تحب أساعدك في حاجة تخص شغلك؟ أو كلّمنا على واتساب وهنرد عليك.",
   inputPlaceholder: "اكتب سؤالك",
@@ -605,7 +605,7 @@ export const assistant = {
   listen: "اسمع الرد",
   mic: "اتكلم",
   close: "اقفل",
-  title: "مساعد جيكتر",
+  title: "مساعد جيكتير",
   servicesIntro: "دي أسعار الخدمات لوحدها، من الأرخص للأغلى:",
   packagesIntro: "ودي أسعار الباقات:",
   monthlyIntro: "ودي الأسعار الشهرية:",
@@ -636,43 +636,45 @@ export const assistant = {
 // ---------------------------------------------------------------------------
 export const seo = {
   home: {
-    title: "جيكتر | مواقع وبوتات ذكية للشركات الصغيرة في مصر",
+    title: "جيكتير | مواقع وبوتات ذكية للشركات الصغيرة في مصر",
     description:
-      "جيكتر بتبني موقع وبوت ذكي يرد على عملاءك ويستقبل طلباتهم، بسعر معلن قبل ما تدفع، والحسابات باسمك. الغردقة، البحر الأحمر.",
+      "جيكتير بتبني موقع وبوت ذكي يرد على عملاءك ويستقبل طلباتهم، بسعر معلن قبل ما تدفع، والحسابات باسمك. الغردقة، البحر الأحمر.",
   },
   work: {
-    title: "الأعمال | جيكتر",
-    description: "أربع مواقع شغالة من شغل جيكتر: شاجي تورز، ساسا تورز، ليمّو تورز، وCioco Aswan. افتحها وجرّبها بنفسك.",
+    title: "الأعمال | جيكتير",
+    description: "أربع مواقع شغالة من شغل جيكتير: شاجي تورز، ساسا تورز، ليمّو تورز، وCioco Aswan. افتحها وجرّبها بنفسك.",
   },
   services: {
-    title: "الخدمات | جيكتر",
+    title: "الخدمات | جيكتير",
     description: "موقع أو واجهة، بوت ومساعد ذكي، وأتمتة وربط. كل خدمة بمشكلتها واللي بتاخده وسعرها المعلن.",
   },
   pricing: {
-    title: "الأسعار | جيكتر",
-    description: "أسعار جيكتر المعلنة: تلات باقات، وكل خدمة لوحدها، والأسعار الشهرية، بالجنيه المصري.",
+    title: "الأسعار | جيكتير",
+    description: "أسعار جيكتير المعلنة: تلات باقات، وكل خدمة لوحدها، والأسعار الشهرية، بالجنيه المصري.",
   },
   process: {
-    title: "طريقة العمل | جيكتر",
+    title: "طريقة العمل | جيكتير",
     description: "أربع خطوات من أول ما تحكي شغلك لحد التسليم على حسابك والمتابعة بعده.",
   },
   about: {
-    title: "عن جيكتر | استوديو مواقع وبوتات في الغردقة",
-    description: "جيكتر استوديو صغير في الغردقة أسسه شاذلي، بيبني مواقع وبوتات للشركات الصغيرة في مصر.",
+    title: "عن جيكتير | استوديو مواقع وبوتات في الغردقة",
+    description: "جيكتير استوديو صغير في الغردقة أسسه شازلي، بيبني مواقع وبوتات للشركات الصغيرة في مصر.",
   },
   contact: {
-    title: "تواصل | جيكتر",
+    title: "تواصل | جيكتير",
     description: "ابعت اسم نشاطك ولينك صفحتك، وهيوصلك عرض مكتوب. فورم وواتساب من الغردقة، مصر.",
   },
   privacy: {
-    title: "سياسة الخصوصية | جيكتر",
+    title: "سياسة الخصوصية | جيكتير",
     description: "الفورم بيحفظ اسمك ورقم واتساب واسم نشاطك لغرض واحد بس: الرد على طلبك.",
   },
 } as const;
 
 export function pageHead(key: keyof typeof seo, path: string) {
   const { title, description } = seo[key];
-  const url = `${site.baseUrl}${path}`;
+  // Cloudflare Pages serves each route from its trailing-slash URL (/pricing/ -> 200,
+  // /pricing -> 308). The canonical must be the final URL, so normalise it here.
+  const url = `${site.baseUrl}${path === "/" ? "/" : `${path.replace(/\/$/, "")}/`}`;
   return {
     meta: [
       { title },
@@ -696,8 +698,8 @@ export const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: site.brand,
-  alternateName: "Shazli Jektier",
-  founder: { "@type": "Person", name: "شاذلي جكتر", alternateName: "Shazli Jektier" },
+  alternateName: "Shazly Jektier",
+  founder: { "@type": "Person", name: "شازلي جيكتير", alternateName: "Shazly Jektier" },
   description: seo.home.description,
   url: site.baseUrl,
   image: site.ogImage,
