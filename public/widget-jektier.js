@@ -115,7 +115,8 @@
     text = (text || "").trim(); if ((!text && !img) || busy) return;
     if (viaVoice) { voiceOn = true; syncSpk(); }
     busy = true; sendBtn.disabled = true; input.value = "";
-    if (img) { var im = document.createElement("img"); im.src = img; im.alt = ""; im.style.cssText = "max-width:200px;border-radius:10px;display:block;margin-bottom:6px"; }
+    var imgSrc = img && (typeof img === "string" ? img : "data:" + img.mime + ";base64," + img.data);
+    if (img) { var im = document.createElement("img"); im.src = imgSrc; im.alt = ""; im.style.cssText = "max-width:200px;border-radius:10px;display:block;margin-bottom:6px"; }
     bubble("user", text || (lang === "ar" ? "[صورة]" : "[photo]"));
     if (img) { var last = body.lastElementChild; last.insertBefore(im, last.firstChild); }
     msgs.push({ role: "user", content: text || "[photo]" });
@@ -123,7 +124,7 @@
     t.className = "jkw-m bot jkw-dots"; t.innerHTML = "<span></span><span></span><span></span>";
     body.appendChild(t); body.scrollTop = body.scrollHeight;
     fetch(API, { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ message: text || "[photo]", lang: lang, page: location.href, history: msgs.slice(-8), image: img || undefined }) })
+      body: JSON.stringify({ message: text || "[photo]", lang: lang, page: location.href, history: msgs.slice(-8), image: img ? { data: img.data, mime: img.mime } : undefined }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         t.remove();
@@ -150,13 +151,12 @@
     if (!clean0) return;
     if (!ttsBroken) {
       fetch(TTS, { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ text: clean0.slice(0, 1200), voice: "Orus", lang: lang }) })
-        .then(function (r) { if (!r.ok) throw new Error("tts"); return r.json(); })
-        .then(function (j) {
-          var b64 = j && (j.audio || j.audioBase64 || j.data);
-          if (!b64) throw new Error("no audio");
+        body: JSON.stringify({ text: clean0.slice(0, 700), lang: lang }) })
+        .then(function (r) { if (!r.ok) throw new Error("tts"); return r.blob(); })
+        .then(function (blob) {
+          if (!blob || blob.size < 800) throw new Error("no audio");
           if (audioEl) { try { audioEl.pause(); } catch (e) {} }
-          audioEl = new Audio("data:" + (j.mime || "audio/wav") + ";base64," + b64);
+          audioEl = new Audio(URL.createObjectURL(blob));
           audioEl.play().catch(function () {});
         })
         .catch(function () { ttsBroken = true; browserSpeak(clean0); });
@@ -201,7 +201,7 @@
         if (Math.max(w,h) > max){ var k = max/Math.max(w,h); w = Math.round(w*k); h = Math.round(h*k); }
         var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
         cv.getContext("2d").drawImage(im, 0, 0, w, h);
-        send("", cv.toDataURL("image/jpeg", 0.82));
+        send("", { data: cv.toDataURL("image/jpeg", 0.82).split(",")[1], mime: "image/jpeg" });
       };
       im.src = fr.result;
     };
