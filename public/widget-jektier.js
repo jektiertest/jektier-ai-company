@@ -98,6 +98,14 @@
     '<a class="jkw-wa" id="jkwWa" href="https://wa.me/' + WA + '" target="_blank" rel="noopener"></a>';
 
   document.body.appendChild(btn); document.body.appendChild(panel);
+  /* الصفحة SPA: أي إعادة رسم بتمسح الودجت من الـbody. راقب ورجّعه. */
+  var jkwFast = setInterval(function () {
+    if (!document.body.contains(btn)) { document.body.appendChild(btn); document.body.appendChild(panel); }
+  }, 800);
+  setTimeout(function () { clearInterval(jkwFast); }, 15000);
+  setInterval(function () {
+    if (!document.body.contains(btn)) { document.body.appendChild(btn); document.body.appendChild(panel); }
+  }, 5000);
 
   var body = panel.querySelector("#jkwBody"), input = panel.querySelector("#jkwIn"),
       sendBtn = panel.querySelector("#jkwSend"), chips = panel.querySelector("#jkwChips");
@@ -274,11 +282,55 @@
     }
     return false;
   }
-  var coverT = null;
-  function checkCover(){
-    if (open) return;
-    btn.classList.toggle("jkw-hidden", coveredByControl() || overlapsAvoid());
+  // الزرار ما يختفيش: يتزحزح فوق أي بلوك ممنوع يغطيه (كارت العرض)، ولو مفيش مكان يصغّر.
+  function placeLauncher(){
+    if (open) { btn.style.bottom = ""; btn.style.transform = ""; btn.classList.remove("jkw-hidden"); return; }
+    btn.classList.remove("jkw-hidden");
+    btn.style.bottom = ""; btn.style.transform = "";
+    var r = btn.getBoundingClientRect();
+    if (!r.width) return;
+    var m = 10, tries = 0, hit = null;
+    while (tries++ < 4) {
+      hit = null;
+      var list = document.querySelectorAll(".jkw-avoid");
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i].getBoundingClientRect();
+        if (!b.width || !b.height) continue;
+        if (r.right + m > b.left && r.left - m < b.right && r.bottom + m > b.top && r.top - m < b.bottom) { hit = b; break; }
+      }
+      if (!hit) break;
+      var nb = window.innerHeight - hit.top + m;
+      if (window.innerHeight - nb - r.height < 8) {
+        btn.style.transform = "scale(.7)";
+        btn.style.bottom = Math.max(8, nb) + "px";
+        r = btn.getBoundingClientRect();
+        break;
+      }
+      btn.style.bottom = nb + "px";
+      r = btn.getBoundingClientRect();
+    }
+    // لو المكان الجديد واقع على زرار/لينك: جرّب أماكن أعلى، وبعدين الركن العلوي. ما يختفيش.
+    if (coveredByControl()) {
+      // زحلق لفوق شوية بشوية لحد أول فراغ مش على زرار ولا على الكارت.
+      var base = parseFloat(btn.style.bottom || "92");
+      for (var k = 1; k <= 18; k++) {
+        var cb = base + k * 14;
+        if (cb + r.height > window.innerHeight - 8) break;
+        btn.style.bottom = cb + "px";
+        var rr = btn.getBoundingClientRect();
+        var clash = false;
+        var l2 = document.querySelectorAll(".jkw-avoid");
+        for (var q = 0; q < l2.length; q++) {
+          var b2 = l2[q].getBoundingClientRect();
+          if (!b2.width || !b2.height) continue;
+          if (rr.right + m > b2.left && rr.left - m < b2.right && rr.bottom + m > b2.top && rr.top - m < b2.bottom) { clash = true; break; }
+        }
+        if (!clash && !coveredByControl()) break;
+      }
+    }
+    btn.classList.remove("jkw-hidden");
   }
+  function checkCover(){ placeLauncher(); }
   var rafPending = false;
   function queueCover(){
     if (rafPending) return;
@@ -295,13 +347,10 @@
   setTimeout(checkCover, 1200);
   setTimeout(checkCover, 2500);
 
-  // The New Year offer card is the one piece of content the launcher must not sit over.
+  // كارت عرض رأس السنة: الزرار يتزحزح فوقه، مش يختفي.
   var timerEl = document.querySelector('[role="timer"]');
   if (timerEl && window.IntersectionObserver) {
-    new IntersectionObserver(function (entries) {
-      var vis = entries.some(function (e) { return e.isIntersecting; });
-      btn.classList.toggle("jkw-hidden", vis && !open);
-    }, { threshold: 0.15 }).observe(timerEl);
+    new IntersectionObserver(function () { checkCover(); }, { threshold: 0.15 }).observe(timerEl);
   }
 
   btn.onclick = function () {
