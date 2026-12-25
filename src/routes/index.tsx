@@ -62,6 +62,9 @@ function Index() {
             </Button>
             <WhatsAppButton variant="outline" />
           </div>
+          <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
+            <T>{ui.reach}</T>
+          </p>
           <p className="mt-6 text-sm text-muted-foreground">
             {home.trust.map((item, i) => (
               <span key={item}>
