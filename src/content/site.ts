@@ -35,14 +35,6 @@ export const figures = {
   catalogTo: 32000,
   storeFrom: 18000,
 
-  packageStart: 7500,
-  packageStartInstead: 8500,
-  packageFull: 24000,
-  packageFullInstead: 29000,
-  packageFullInsteadMax: 33000,
-  packageStoreFrom: 0,
-  packageStoreInstead: 0,
-
   contentMonthly: 6000,
   adsPercent: 15,
   adsMinimum: 5000,
@@ -52,6 +44,11 @@ export const figures = {
   replyHours: 24,
   botHoursPerDay: 24,
   sasaTrips: 13,
+  linkTree: 1500,
+  supermarket: 5000,
+  supermarketMonthly: 400,
+  tableMenu: 6000,
+  tableMenuMonthly: 600,
   copyrightYear: 2026,
 } as const;
 
@@ -403,59 +400,8 @@ export interface Package {
   insteadHigh: number;
 }
 
-export const packages: Package[] = [
-  {
-    id: "start",
-    name: "ابدأ",
-    price: fixed(f.packageStart),
-    priceLow: f.packageStart,
-    includes: `صفحة هبوط + قائمة أو كتالوج QR + زرار واتساب ولينك مباشر`,
-    forWhom: "اللي عايز يبقى موجود على النت الأسبوع الجاي بأقل مبلغ",
-    isDefault: false,
-    keywords: ["باقه ابدا", "باقة ابدا", "ابدا"],
-    parts: [
-      { label: "صفحة هبوط", low: f.landing, high: f.landing },
-      { label: "قائمة أو كتالوج QR", low: f.qrMenu, high: f.qrMenu, note: `+ ${n(f.qrMenuMonthly)} شهريًا لوحدها` },
-      { label: "زرار واتساب ولينك مباشر", low: 0, high: 0, note: "free" },
-    ],
-    insteadLow: f.packageStartInstead,
-    insteadHigh: f.packageStartInstead,
-  },
-  {
-    id: "full",
-    name: "الشغل الكامل",
-    price: fixedPlusMonthly(f.packageFull, f.botMonthly),
-    priceLow: f.packageFull,
-    includes: `موقع كامل + بوت واتساب + لوحة تشوف منها الطلبات + ربط وأتمتة واتساب`,
-    isDefault: true,
-    keywords: ["الشغل الكامل", "شغل كامل"],
-    parts: [
-      { label: "موقع كامل", low: f.siteFrom, high: f.siteTo },
-      { label: "بوت واتساب", low: f.bot, high: f.bot },
-      { label: "لوحة تشوف منها الطلبات", low: null, high: null },
-      { label: "ربط وأتمتة واتساب", low: f.automationFrom, high: f.automationFrom },
-    ],
-    insteadLow: f.packageFullInstead,
-    insteadHigh: f.packageFullInsteadMax,
-  },
-  {
-    id: "store",
-    name: "متجر كامل بذاكرة دائمة على جوجل شيت",
-    price: `من ${fixedPlusMonthly(f.packageStoreFrom, f.botMonthly)}`,
-    priceLow: f.packageStoreFrom,
-    includes: `متجر كامل + البوت + لوحة إدارة + دفع وشحن حسب المتاح للمشروع + ذاكرة دائمة على جوجل شيت بتتحدث لوحدها، فسجل الطلبات والأصناف والحركة بيفضل محفوظ ومتزامن`,
-    forWhom: "لمين: اللي محتاج متجر بيدخل عليه البوت ولوحة إدارة.",
-    isDefault: false,
-    keywords: ["باقه متجر", "باقة متجر"],
-    parts: [
-      { label: "متجر كامل بدفع وشحن", low: f.storeFrom, high: null },
-      { label: "بوت واتساب", low: f.bot, high: f.bot },
-      { label: "لوحة إدارة", low: null, high: null },
-    ],
-    insteadLow: f.packageStoreInstead,
-    insteadHigh: f.packageStoreInstead,
-  },
-];
+// Packages removed: their numbers are not in the v4 price list.
+export const packages: Package[] = [];
 
 // ---------------------------------------------------------------------------
 // Monthly items (four)

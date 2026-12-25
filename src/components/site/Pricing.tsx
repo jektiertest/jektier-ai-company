@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import { n, offer, packages, ui } from "@/content/site";
+import { packages, ui } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 import { T } from "./Text";
@@ -22,19 +22,6 @@ export function PackageCards() {
           <p className={cn("mt-3 font-bold", pkg.isDefault ? "text-2xl" : "text-xl")}>
             <T>{pkg.price}</T>
           </p>
-          {(() => {
-            const ends = new Date(offer.endsAt).getTime();
-            if (!(ends > Date.now())) return null;
-            const after = Math.round((pkg.priceLow * (100 - offer.percent)) / 100);
-            const monthly = /\+\s*([0-9,]+)\s*ج\.م\s*شهريًا/.exec(pkg.price);
-            return (
-              <p className="mt-2 rounded-lg bg-highlight/15 px-3 py-2 text-sm font-bold text-highlight">
-                {offer.afterLabel}: <span className="num">{n(after)}</span> ج.م
-                {monthly ? <span className="font-medium"> + {n(Number(monthly[1].replace(/,/g, "")))} ج.م شهريًا</span> : null}
-                <span className="ms-2 font-normal text-muted-foreground">({offer.short})</span>
-              </p>
-            );
-          })()}
           <p className="mt-4 grow text-muted-foreground">
             <T>{pkg.includes}</T>
           </p>
