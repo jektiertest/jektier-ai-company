@@ -61,8 +61,9 @@
   .jkw-dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#9aa7bd;animation:jkwB 1.2s infinite}
   .jkw-dots span:nth-child(2){animation-delay:.15s}.jkw-dots span:nth-child(3){animation-delay:.3s}
   @keyframes jkwB{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
-  @media (max-width:520px){.jkw-panel{right:8px;left:8px;width:auto;bottom:84px;height:auto;max-height:82dvh}
-    .jkw-btn{right:14px;bottom:14px;width:56px;height:56px}}
+  @media (max-width:520px){.jkw-panel{right:8px;left:8px;width:auto;bottom:150px;height:auto;max-height:76dvh}
+    .jkw-btn{right:14px;bottom:92px;width:56px;height:56px}
+    .jkw-btn img{width:42px;height:42px}}
   @media (prefers-reduced-motion:reduce){.jkw-btn::after{animation:none}}
   `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
