@@ -3,6 +3,7 @@ import { ArrowLeft, Bot, Clock, Eye, KeyRound, MonitorSmartphone, Workflow } fro
 
 import { Closing } from "@/components/site/Closing";
 import { Card, Container, Section, SectionTitle } from "@/components/site/Layout";
+import { OfferCountdown } from "@/components/site/OfferCountdown";
 import { FounderPhoto, ProjectCard } from "@/components/site/Projects";
 import { T } from "@/components/site/Text";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
@@ -62,6 +63,7 @@ function Index() {
             </Button>
             <WhatsAppButton variant="outline" />
           </div>
+          <OfferCountdown />
           <p className="mt-4 max-w-2xl text-sm text-muted-foreground">
             <T>{ui.reach}</T>
           </p>
