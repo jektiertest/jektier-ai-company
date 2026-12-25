@@ -221,7 +221,7 @@
     btn.classList.add("jkw-left"); panel.classList.add("jkw-left");
     // Keep the form's submit button clear of the floating widget at the end of the page.
     var pad = document.createElement("style");
-    pad.textContent = "@media (max-width:520px){main{padding-bottom:172px!important}}@media (min-width:521px){main{padding-bottom:132px!important}}";
+    pad.textContent = "@media (max-width:520px){main{padding-bottom:200px!important}footer{padding-bottom:104px!important}}@media (min-width:521px){main{padding-bottom:140px!important}footer{padding-bottom:80px!important}}";
     document.head.appendChild(pad);
   }
 
