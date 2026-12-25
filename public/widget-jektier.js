@@ -2,7 +2,9 @@
 /* JEKTIER AI — floating assistant widget (self-contained, no iframe)
    Usage:  <script src="/widget-jektier.js" defer></script>  */
 (function () {
-  if (window.__jektierWidget) return; window.__jektierWidget = true;
+  if (window.__jektierWidget) return;
+  var SELF = (document.currentScript && document.currentScript.src) || "/widget-jektier.js";
+  try {
   var API = "https://jektier-bot.jektiertest.workers.dev/api/chat";
   var WA = "201003546212";
   var T = {
@@ -317,4 +319,16 @@
   input.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); }
   });
+  window.__jektierWidget = true;
+  } catch (e) {
+    window.__jektierWidget = false;
+    if (!window.__jektierRetried) {
+      window.__jektierRetried = 1;
+      setTimeout(function () {
+        var sc = document.createElement("script");
+        sc.src = SELF + (SELF.indexOf("?") < 0 ? "?r=1" : "&r=1");
+        (document.head || document.documentElement).appendChild(sc);
+      }, 1500);
+    }
+  }
 })();
