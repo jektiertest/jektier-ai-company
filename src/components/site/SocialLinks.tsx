@@ -1,4 +1,4 @@
-import { Facebook, Instagram, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, Linkedin, MessageCircle } from "lucide-react";
 
 import { social, ui, whatsappLink } from "@/content/site";
 
@@ -32,6 +32,20 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             title={ui.facebookLabel}
           >
             <Facebook className="size-4" strokeWidth={1.5} aria-hidden="true" />
+          </a>
+        </li>
+      ) : null}
+      {social.linkedin ? (
+        <li>
+          <a
+            className={iconClass}
+            href={social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={ui.linkedinLabel}
+            title={ui.linkedinLabel}
+          >
+            <Linkedin className="size-4" strokeWidth={1.5} aria-hidden="true" />
           </a>
         </li>
       ) : null}

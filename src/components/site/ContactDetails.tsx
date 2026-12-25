@@ -1,6 +1,6 @@
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Linkedin, Mail, MapPin, MessageCircle } from "lucide-react";
 
-import { placeholders, site, ui, whatsappLink } from "@/content/site";
+import { placeholders, site, social, ui, whatsappLink } from "@/content/site";
 
 import { Placeholder } from "./Placeholder";
 
@@ -34,6 +34,17 @@ export function ContactDetails({ showLocation = false }: { showLocation?: boolea
         ) : (
           <Placeholder>{placeholders.email}</Placeholder>
         )}
+      </li>
+      <li className="flex flex-wrap items-center gap-2">
+        <Linkedin className="size-4 shrink-0 text-highlight" strokeWidth={1.5} aria-hidden="true" />
+        <a
+          className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+          href={social.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {ui.linkedinLabel}
+        </a>
       </li>
       {showLocation ? (
         <li className="flex items-center gap-2">

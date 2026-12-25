@@ -93,6 +93,7 @@ export const site = {
 export const social = {
   instagram: "https://www.instagram.com/shazly_jektier/",
   facebook: "https://www.facebook.com/shazly.jektier",
+  linkedin: "https://www.linkedin.com/in/shazly-jektier-922400284/",
 } as const;
 
 export const placeholders = {
@@ -156,6 +157,7 @@ export const ui = {
   emailLabel: "الإيميل",
   instagramLabel: "إنستجرام",
   facebookLabel: "فيسبوك",
+  linkedinLabel: "Shazly Jektier",
   menuOpen: "افتح القائمة",
   menuClose: "اقفل القائمة",
   whyTitle: "ليه جيكتر",
