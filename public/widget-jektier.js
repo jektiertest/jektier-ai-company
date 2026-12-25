@@ -20,11 +20,11 @@
 
   var css = `
   .jkw-btn{position:fixed;right:18px;bottom:18px;z-index:2147483000;width:60px;height:60px;border:0;border-radius:50%;
-    background:#0b1f3a;color:#fff;cursor:pointer;box-shadow:0 10px 28px rgba(11,31,58,.28);display:grid;place-items:center;
+    background:linear-gradient(160deg,#f7ad33,#e08a10);color:#0b1f3a;cursor:pointer;box-shadow:0 10px 26px rgba(224,138,16,.42);display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);
     transition:transform .28s cubic-bezier(.2,.9,.3,1.2), box-shadow .28s}
   .jkw-btn:hover{transform:translateY(-3px) scale(1.04)}
   .jkw-btn svg{width:28px;height:28px}
-  .jkw-btn::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(201,162,39,.55);
+  .jkw-btn::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(247,173,51,.65);
     animation:jkwPulse 2.6s ease-out infinite;pointer-events:none}
   @keyframes jkwPulse{0%{transform:scale(.85);opacity:.8}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
   .jkw-panel{position:fixed;right:18px;bottom:90px;z-index:2147483001;width:380px;max-width:calc(100vw - 24px);
