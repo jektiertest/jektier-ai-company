@@ -66,6 +66,7 @@ function PricingPage() {
           rows={warranty.rows.map((row) => ({ name: row.name, price: row.duration }))}
         />
         <p className="mt-3 text-sm text-muted-foreground">{warranty.note}</p>
+        <p className="mt-2 text-sm font-medium">{warranty.fixes}</p>
       </Section>
 
       <Section className="border-t border-border">
