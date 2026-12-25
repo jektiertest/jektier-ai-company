@@ -21,6 +21,20 @@ export function ContactDetails({ showLocation = false }: { showLocation?: boolea
         </a>
       </li>
       <li className="flex flex-wrap items-center gap-2">
+        <svg viewBox="0 0 24 24" className="size-4 shrink-0 text-highlight" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.3 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.2 7.1V22l3-1.7c.9.2 1.8.3 2.8.3 5.7 0 10-4.1 10-9.6S17.7 2 12 2zm1 12.9-2.6-2.7-4.9 2.7L11 9.6l2.6 2.7 4.8-2.7-5.4 5.3z" />
+        </svg>
+        <span className="text-muted-foreground">{ui.messengerLabel}:</span>
+        <a
+          className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+          href={social.messenger}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {ui.messengerLabel}
+        </a>
+      </li>
+      <li className="flex flex-wrap items-center gap-2">
         <Mail className="size-4 shrink-0 text-highlight" strokeWidth={1.5} aria-hidden="true" />
         <span className="text-muted-foreground">{ui.emailLabel}:</span>
         {site.email ? (

@@ -19,11 +19,11 @@
   var msgs = [], busy = false, open = false;
 
   var css = `
-  .jkw-btn{position:fixed;right:18px;bottom:18px;z-index:2147483000;width:62px;height:62px;border:0;border-radius:50%;
-    background:#fff;cursor:pointer;box-shadow:0 12px 30px rgba(7,11,42,.38),0 0 0 1px rgba(255,255,255,.5);display:grid;place-items:center;
+  .jkw-btn{position:fixed;right:18px;bottom:18px;z-index:2147483000;width:64px;height:64px;border:0;border-radius:50%;overflow:hidden;
+    background:#070B2A;cursor:pointer;box-shadow:0 12px 30px rgba(7,11,42,.38),0 0 0 1px rgba(255,255,255,.5);display:grid;place-items:center;
     transition:transform .28s cubic-bezier(.2,.9,.3,1.2), box-shadow .28s;will-change:transform}
   .jkw-btn:hover{transform:translateY(-3px) scale(1.05)}
-  .jkw-btn img{width:46px;height:46px;object-fit:contain;display:block;pointer-events:none}
+  .jkw-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;pointer-events:none}
   .jkw-btn.jkw-in{animation:jkwDrop .9s cubic-bezier(.2,.9,.3,1.25) both}
   @keyframes jkwDrop{0%{transform:translateY(-26px) scale(.86);opacity:0}55%{transform:translateY(4px) scale(1.03);opacity:1}100%{transform:translateY(0) scale(1)}}
   .jkw-btn.jkw-hop{animation:jkwHop .62s cubic-bezier(.3,.8,.3,1) both}
@@ -63,7 +63,7 @@
   @keyframes jkwB{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
   @media (max-width:520px){.jkw-panel{right:8px;left:8px;width:auto;bottom:150px;height:auto;max-height:76dvh}
     .jkw-btn{right:14px;bottom:92px;width:56px;height:56px}
-    .jkw-btn img{width:42px;height:42px}}
+    .jkw-btn img{width:100%;height:100%}}
   .jkw-btn.jkw-hidden{opacity:0;pointer-events:none;transform:translateY(10px) scale(.9)}
   .jkw-btn{opacity:1;transition:opacity .18s ease,transform .18s ease,box-shadow .28s}
   .jkw-left.jkw-btn{right:auto;left:18px}

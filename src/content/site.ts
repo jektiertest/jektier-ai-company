@@ -105,6 +105,7 @@ export const social = {
   instagram: "https://www.instagram.com/shazly_jektier/",
   facebook: "https://www.facebook.com/shazly.jektier",
   linkedin: "https://www.linkedin.com/in/shazly-jektier-922400284/",
+  messenger: "https://m.me/shazly.jektier",
 } as const;
 
 export const placeholders = {
@@ -169,6 +170,7 @@ export const ui = {
   instagramLabel: "إنستجرام",
   facebookLabel: "فيسبوك",
   linkedinLabel: "Shazly Jektier",
+  messengerLabel: "ماسنجر",
   menuOpen: "افتح القائمة",
   menuClose: "اقفل القائمة",
   whyTitle: "ليه جكتر",
