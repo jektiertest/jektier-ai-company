@@ -19,12 +19,16 @@
   var msgs = [], busy = false, open = false;
 
   var css = `
-  .jkw-btn{position:fixed;right:18px;bottom:18px;z-index:2147483000;width:60px;height:60px;border:0;border-radius:50%;
-    background:linear-gradient(160deg,#f7ad33,#e08a10);color:#0b1f3a;cursor:pointer;box-shadow:0 10px 26px rgba(224,138,16,.42);display:grid;place-items:center;border:2px solid rgba(255,255,255,.5);
-    transition:transform .28s cubic-bezier(.2,.9,.3,1.2), box-shadow .28s}
-  .jkw-btn:hover{transform:translateY(-3px) scale(1.04)}
-  .jkw-btn svg{width:28px;height:28px}
-  .jkw-btn::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(247,173,51,.65);
+  .jkw-btn{position:fixed;right:18px;bottom:18px;z-index:2147483000;width:62px;height:62px;border:0;border-radius:50%;
+    background:#fff;cursor:pointer;box-shadow:0 12px 30px rgba(7,11,42,.38),0 0 0 1px rgba(255,255,255,.5);display:grid;place-items:center;
+    transition:transform .28s cubic-bezier(.2,.9,.3,1.2), box-shadow .28s;will-change:transform}
+  .jkw-btn:hover{transform:translateY(-3px) scale(1.05)}
+  .jkw-btn img{width:46px;height:46px;object-fit:contain;display:block;pointer-events:none}
+  .jkw-btn.jkw-in{animation:jkwDrop .9s cubic-bezier(.2,.9,.3,1.25) both}
+  @keyframes jkwDrop{0%{transform:translateY(-26px) scale(.86);opacity:0}55%{transform:translateY(4px) scale(1.03);opacity:1}100%{transform:translateY(0) scale(1)}}
+  .jkw-btn.jkw-hop{animation:jkwHop .62s cubic-bezier(.3,.8,.3,1) both}
+  @keyframes jkwHop{0%,100%{transform:translateY(0)}38%{transform:translateY(-11px)}62%{transform:translateY(2px)}}
+  .jkw-btn::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(247,173,51,.75);
     animation:jkwPulse 2.6s ease-out infinite;pointer-events:none}
   @keyframes jkwPulse{0%{transform:scale(.85);opacity:.8}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
   .jkw-panel{position:fixed;right:18px;bottom:90px;z-index:2147483001;width:380px;max-width:calc(100vw - 24px);
@@ -34,7 +38,7 @@
   .jkw-head{background:#0b1f3a;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
   .jkw-head b{font-size:15px;font-weight:700;letter-spacing:.2px}
   .jkw-head small{display:block;font-size:11.5px;opacity:.75;font-weight:400}
-  .jkw-x{margin-inline-start:auto;background:transparent;border:0;color:#fff;opacity:.8;cursor:pointer;font-size:20px;line-height:1}
+  .jkw-x{background:transparent;border:0;color:#fff;opacity:.8;cursor:pointer;font-size:20px;line-height:1}
   .jkw-body{flex:1;overflow-y:auto;padding:14px;background:#f7f8fb;display:flex;flex-direction:column;gap:10px}
   .jkw-m{max-width:82%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
   .jkw-m.bot{background:#fff;color:#12233d;border:1px solid #e6e9f0;align-self:flex-start;border-start-start-radius:5px}
@@ -47,6 +51,12 @@
   .jkw-in:focus{border-color:#c9a227}
   .jkw-send{width:42px;height:42px;border:0;border-radius:12px;background:#0b1f3a;color:#fff;cursor:pointer;display:grid;place-items:center}
   .jkw-send:disabled{opacity:.4}
+  .jkw-spk{margin-inline-start:auto;background:transparent;border:0;color:#fff;opacity:.7;cursor:pointer;padding:4px;display:grid;place-items:center}
+  .jkw-spk.on{opacity:1;color:#f7ad33}
+  .jkw-tool{width:34px;height:42px;border:0;background:transparent;color:#0b1f3a;opacity:.7;cursor:pointer;display:grid;place-items:center;border-radius:10px}
+  .jkw-tool:hover{opacity:1;background:rgba(11,31,58,.06)}
+  .jkw-tool.rec{color:#c0392b;opacity:1;animation:jkwRec 1.1s infinite}
+  @keyframes jkwRec{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
   .jkw-wa{display:block;text-align:center;font-size:12.5px;color:#0b1f3a;padding:0 0 10px;text-decoration:none;opacity:.8}
   .jkw-dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#9aa7bd;animation:jkwB 1.2s infinite}
   .jkw-dots span:nth-child(2){animation-delay:.15s}.jkw-dots span:nth-child(3){animation-delay:.3s}
@@ -59,15 +69,19 @@
 
   var btn = document.createElement("button");
   btn.className = "jkw-btn"; btn.type = "button"; btn.setAttribute("aria-label", "JEKTIER AI assistant");
-  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7v3a4 4 0 0 0 4 4h1"/><path d="M12 3a7 7 0 0 1 7 7v3a4 4 0 0 1-4 4h-1"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M9.5 14a3.5 3.5 0 0 0 5 0"/></svg>';
+  btn.innerHTML = '<img src="/assets/logo-gear-96.png" alt="JEKTIER" width="46" height="46">';
 
   var panel = document.createElement("div");
   panel.className = "jkw-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "JEKTIER AI chat");
   panel.innerHTML = '<div class="jkw-head"><div><b id="jkwTitle"></b><small id="jkwSub"></small></div>' +
+    '<button class="jkw-spk" type="button" aria-label="Voice replies" aria-pressed="false" title="Voice replies"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg></button>' +
     '<button class="jkw-x" type="button" aria-label="Close">×</button></div>' +
     '<div class="jkw-body" id="jkwBody"></div>' +
     '<div class="jkw-chips" id="jkwChips"></div>' +
-    '<div class="jkw-foot"><textarea class="jkw-in" id="jkwIn" rows="1"></textarea>' +
+    '<div class="jkw-foot"><button class="jkw-tool" id="jkwImg" type="button" aria-label="Send a photo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.2"/><path d="M8 5l1.4-2h5.2L16 5"/></svg></button>' +
+    '<input type="file" id="jkwFile" accept="image/*" hidden>' +
+    '<textarea class="jkw-in" id="jkwIn" rows="1"></textarea>' +
+    '<button class="jkw-tool" id="jkwMic" type="button" aria-label="Speak"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>' +
     '<button class="jkw-send" id="jkwSend" type="button" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button></div>' +
     '<a class="jkw-wa" id="jkwWa" href="https://wa.me/' + WA + '" target="_blank" rel="noopener"></a>';
 
@@ -96,24 +110,94 @@
     d.className = "jkw-m " + (role === "user" ? "user" : "bot");
     d.textContent = text; body.appendChild(d); body.scrollTop = body.scrollHeight; return d;
   }
-  function send(text) {
-    text = (text || "").trim(); if (!text || busy) return;
+  function send(text, img) {
+    text = (text || "").trim(); if ((!text && !img) || busy) return;
     busy = true; sendBtn.disabled = true; input.value = "";
-    bubble("user", text); msgs.push({ role: "user", content: text });
+    if (img) { var im = document.createElement("img"); im.src = img; im.alt = ""; im.style.cssText = "max-width:200px;border-radius:10px;display:block;margin-bottom:6px"; }
+    bubble("user", text || (lang === "ar" ? "[صورة]" : "[photo]"));
+    if (img) { var last = body.lastElementChild; last.insertBefore(im, last.firstChild); }
+    msgs.push({ role: "user", content: text || "[photo]" });
     var t = document.createElement("div");
     t.className = "jkw-m bot jkw-dots"; t.innerHTML = "<span></span><span></span><span></span>";
     body.appendChild(t); body.scrollTop = body.scrollHeight;
     fetch(API, { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ message: text, lang: lang, page: location.href, history: msgs.slice(-8) }) })
+      body: JSON.stringify({ message: text || "[photo]", lang: lang, page: location.href, history: msgs.slice(-8), image: img || undefined }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         t.remove();
         var reply = (j && (j.reply || j.message)) || T[lang].err;
-        bubble("bot", reply); msgs.push({ role: "assistant", content: reply });
+        bubble("bot", reply); msgs.push({ role: "assistant", content: reply }); speak(reply);
       })
       .catch(function () { t.remove(); bubble("bot", T[lang].err); })
       .then(function () { busy = false; sendBtn.disabled = false; input.focus(); });
   }
+  var SPK = { ar: "ar-EG", en: "en-US" };
+  var voiceOn = localStorage.getItem("jkw.voice") === "1";
+  var spkBtn = panel.querySelector(".jkw-spk");
+  function syncSpk(){ spkBtn.classList.toggle("on", voiceOn); spkBtn.setAttribute("aria-pressed", voiceOn ? "true" : "false"); }
+  syncSpk();
+  spkBtn.addEventListener("click", function(){
+    voiceOn = !voiceOn; localStorage.setItem("jkw.voice", voiceOn ? "1" : "0"); syncSpk();
+    if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
+  });
+  function speak(text){
+    if (!voiceOn || !window.speechSynthesis || !text) return;
+    var clean = String(text).replace(/https?:\/\/\S+/g, "").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
+    if (!clean) return;
+    try{
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(clean);
+      u.lang = SPK[lang] || "ar-EG"; u.rate = 0.98;
+      var vs = speechSynthesis.getVoices() || [];
+      var pick = vs.filter(function(v){ return v.lang && v.lang.toLowerCase().indexOf(u.lang.slice(0,2)) === 0; })[0];
+      if (pick) u.voice = pick;
+      speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  var micBtn = panel.querySelector("#jkwMic"), fileEl = panel.querySelector("#jkwFile"), listening = false, rec = null;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) micBtn.style.display = "none";
+  else micBtn.addEventListener("click", function(){
+    if (listening && rec){ try{ rec.stop(); }catch(e){} return; }
+    try{
+      rec = new SR(); rec.lang = SPK[lang] || "ar-EG"; rec.interimResults = false; rec.maxAlternatives = 1; rec.continuous = false;
+      rec.onstart = function(){ listening = true; micBtn.classList.add("rec"); };
+      rec.onend = function(){ listening = false; micBtn.classList.remove("rec"); };
+      rec.onerror = function(){ listening = false; micBtn.classList.remove("rec"); };
+      rec.onresult = function(e){ var said = ""; for (var i=0;i<e.results.length;i++) said += e.results[i][0].transcript; said = (said||"").trim(); if (said) send(said); };
+      rec.start();
+    }catch(e){ listening = false; micBtn.classList.remove("rec"); }
+  });
+  panel.querySelector("#jkwImg").addEventListener("click", function(){ fileEl.click(); });
+  fileEl.addEventListener("change", function(){
+    var f = fileEl.files && fileEl.files[0]; fileEl.value = ""; if (!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var max = 1024, w = im.width, h = im.height;
+        if (Math.max(w,h) > max){ var k = max/Math.max(w,h); w = Math.round(w*k); h = Math.round(h*k); }
+        var cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+        cv.getContext("2d").drawImage(im, 0, 0, w, h);
+        send("", cv.toDataURL("image/jpeg", 0.82));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+
+  // entrance bounce, then a small hop now and then, plus a hop on scroll (like the Sayad bot)
+  btn.classList.add("jkw-in");
+  var hopT = null;
+  function hop(){ if (open) return; btn.classList.remove("jkw-hop"); void btn.offsetWidth; btn.classList.add("jkw-hop"); }
+  function scheduleHop(){ clearTimeout(hopT); hopT = setTimeout(function(){ hop(); scheduleHop(); }, 7000 + Math.random() * 6000); }
+  scheduleHop();
+  var lastY = window.scrollY, sT = null;
+  window.addEventListener("scroll", function(){
+    var y = window.scrollY;
+    if (Math.abs(y - lastY) > 120){ lastY = y; clearTimeout(sT); sT = setTimeout(hop, 220); }
+  }, { passive: true });
+
   btn.onclick = function () {
     open = !open; panel.classList.toggle("on", open);
     if (open && !body.children.length) { paint(); bubble("bot", T[lang].hello); }
