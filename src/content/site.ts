@@ -88,6 +88,13 @@ export const site = {
   copyright: `© ${n(f.copyrightYear).replace(",", "")} جكتر · شاذلي جكتر`,
 } as const;
 
+// Social profiles shown in the header and the footer.
+// An empty string means "not published yet", and that icon is hidden.
+export const social = {
+  instagram: "https://www.instagram.com/shazly_jektier/",
+  facebook: "",
+} as const;
+
 export const placeholders = {
   email: "[[PLACEHOLDER: COMPANY EMAIL]]",
   screenshots: "[[PLACEHOLDER: PROJECT SCREENSHOTS]]",
@@ -146,6 +153,8 @@ export const ui = {
   privacy: "سياسة الخصوصية",
   whatsappLabel: "واتساب",
   emailLabel: "الإيميل",
+  instagramLabel: "إنستجرام",
+  facebookLabel: "فيسبوك",
   menuOpen: "افتح القائمة",
   menuClose: "اقفل القائمة",
   whyTitle: "ليه جكتر",
@@ -698,8 +707,8 @@ export const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
   name: site.brand,
-  alternateName: "Shazly JEKTIER",
-  founder: { "@type": "Person", name: "شاذلي جكتر", alternateName: "Shazly JEKTIER" },
+  alternateName: "Shazly Jektier",
+  founder: { "@type": "Person", name: "شاذلي جكتر", alternateName: "Shazly Jektier" },
   description: seo.home.description,
   url: site.baseUrl,
   image: site.ogImage,
