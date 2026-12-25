@@ -7,13 +7,9 @@ const env = (import.meta as unknown as { env?: Record<string, string | undefined
 const BASE = env.BASE_URL ?? "/";
 const SITE_URL = env.VITE_SITE_URL ?? "https://jektier-ai-company.lovable.app";
 
-const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
-
-/** 7500 -> "٧,٥٠٠" */
+/** 7500 -> "7,500". Client decision (Dec 2026): figures are Western digits everywhere, text stays Arabic. */
 export function n(value: number): string {
-  return value
-    .toLocaleString("en-US")
-    .replace(/[0-9]/g, (d) => AR_DIGITS[Number(d)] ?? d);
+  return value.toLocaleString("en-US");
 }
 
 // ---------------------------------------------------------------------------
@@ -106,7 +102,7 @@ export const productStandards = {
 export const offer = {
   percent: 50,
   endsAt: "2027-01-01T00:00:00+02:00",
-  headline: "خصم ٥٠٪ على أي باقة لحد بداية السنة الجديدة",
+  headline: "خصم 50٪ على أي باقة لحد بداية السنة الجديدة",
   short: "عرض رأس السنة",
   endsLabel: "العرض بينتهي مع بداية السنة الجديدة",
   afterLabel: "السعر بعد الخصم",
@@ -215,7 +211,7 @@ export const projects = [
   {
     id: "shaggy",
     name: "شاجي تورز",
-    line: "شركة رحلات في مرسى علم، الرحلات وأسعارها على الموقع، بـ٨ لغات.",
+    line: "شركة رحلات في مرسى علم، الرحلات وأسعارها على الموقع، بـ8 لغات.",
     url: "https://shaggytours.lovable.app",
     host: "shaggytours.lovable.app",
     image: `${BASE}assets/works/shaggytours.webp`,
@@ -506,7 +502,7 @@ const followUp = `${n(f.followUpMonths)} شهور`;
 const replyTime = `${n(f.replyHours)} ساعة`;
 
 export const copy = {
-  duration: "بنبعت لك عرض مكتوب في ٢٤ ساعة، والمدة نفسها بتتحدد في العرض حسب حجم الشغل.",
+  duration: "بنبعت لك عرض مكتوب في 24 ساعة، والمدة نفسها بتتحدد في العرض حسب حجم الشغل.",
   replyLine: `هرد عليك بعرض مكتوب في ${replyTime}.`,
   closing: `ابعتلي اسم نشاطك ولينك صفحتك، وأرد عليك بعرض مكتوب في ${replyTime}.`,
   formSuccess: `وصلني. هرد عليك بعرض مكتوب في ${replyTime}.`,
@@ -610,7 +606,7 @@ export const form = {
   submit: "ابعت الطلب",
   sending: "بيتبعت...",
   sendOnWhatsapp: "ابعت نفس البيانات على واتساب",
-  staticSent: "طلبك اتجهّز على واتساب. ابعته من هناك وهرد عليك بعرض مكتوب في ٢٤ ساعة.",
+  staticSent: "طلبك اتجهّز على واتساب. ابعته من هناك وهرد عليك بعرض مكتوب في 24 ساعة.",
   errors: {
     name: "اكتب اسمك.",
     whatsapp: "اكتب رقم واتساب صحيح، أرقام وعلامة + بس.",

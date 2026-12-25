@@ -13,46 +13,46 @@ const allStrings = (value: unknown, out: string[] = []): string[] => {
 
 describe("price config", () => {
   it("formats figures in Arabic digits", () => {
-    expect(n(7500)).toBe("٧,٥٠٠");
-    expect(n(750)).toBe("٧٥٠");
+    expect(n(7500)).toBe("7,500");
+    expect(n(750)).toBe("750");
   });
 
   it("keeps the eleven single services with their approved prices", () => {
     const price = Object.fromEntries(services.map((s) => [s.name, s.price]));
     expect(services).toHaveLength(11);
-    expect(price["باقة الطالب"]).toBe("٧٥٠ ج.م");
-    expect(price["كارت QR"]).toBe("١,٢٠٠ ج.م");
-    expect(price["منيو أو كتالوج QR"]).toBe("٢,٥٠٠ ج.م + ٢٥٠ ج.م شهريًا");
-    expect(price["ملف جوجل"]).toBe("٣,٠٠٠ ج.م، وإدارته ١,٥٠٠ ج.م شهريًا");
-    expect(price["صفحة هبوط"]).toBe("٦,٠٠٠ ج.م");
-    expect(price["صفحة حجز"]).toBe("٩,٠٠٠ ج.م + ٢٥٠ ج.م شهريًا");
-    expect(price["بوت واتساب"]).toBe("٧,٥٠٠ ج.م + ٢,٥٠٠ ج.م شهريًا");
-    expect(price["موقع كامل"]).toBe("من ١٤,٠٠٠ إلى ١٨,٠٠٠ ج.م");
-    expect(price["أتمتة وربط"]).toBe("من ٧,٥٠٠ إلى ١٨,٠٠٠ ج.م");
-    expect(price["كتالوج بطلب واتساب"]).toBe("من ١٨,٠٠٠ إلى ٣٢,٠٠٠ ج.م");
-    expect(price["متجر كامل بدفع وشحن"]).toBe("من ٤٥,٠٠٠ ج.م");
+    expect(price["باقة الطالب"]).toBe("750 ج.م");
+    expect(price["كارت QR"]).toBe("1,200 ج.م");
+    expect(price["منيو أو كتالوج QR"]).toBe("2,500 ج.م + 250 ج.م شهريًا");
+    expect(price["ملف جوجل"]).toBe("3,000 ج.م، وإدارته 1,500 ج.م شهريًا");
+    expect(price["صفحة هبوط"]).toBe("6,000 ج.م");
+    expect(price["صفحة حجز"]).toBe("9,000 ج.م + 250 ج.م شهريًا");
+    expect(price["بوت واتساب"]).toBe("7,500 ج.م + 2,500 ج.م شهريًا");
+    expect(price["موقع كامل"]).toBe("من 14,000 إلى 18,000 ج.م");
+    expect(price["أتمتة وربط"]).toBe("من 7,500 إلى 18,000 ج.م");
+    expect(price["كتالوج بطلب واتساب"]).toBe("من 18,000 إلى 32,000 ج.م");
+    expect(price["متجر كامل بدفع وشحن"]).toBe("من 45,000 ج.م");
   });
 
   it("keeps the three packages with their approved prices and saving lines", () => {
     const [start, full, store] = packages;
-    expect(start?.price).toBe("٧,٥٠٠ ج.م");
-    expect(start?.includes).toBe("صفحة هبوط + منيو أو كتالوج QR + زرار واتساب ولينك مباشر (بدل ٨,٥٠٠)");
-    expect(full?.price).toBe("٢٤,٠٠٠ ج.م + ٢,٥٠٠ ج.م شهريًا");
+    expect(start?.price).toBe("7,500 ج.م");
+    expect(start?.includes).toBe("صفحة هبوط + منيو أو كتالوج QR + زرار واتساب ولينك مباشر (بدل 8,500)");
+    expect(full?.price).toBe("24,000 ج.م + 2,500 ج.م شهريًا");
     expect(full?.includes).toBe(
-      "موقع كامل + بوت واتساب + لوحة تشوف منها الطلبات + ربط وأتمتة واتساب (بدل ٢٩,٠٠٠، وبيوصل ٣٣,٠٠٠ حسب حجم الموقع)",
+      "موقع كامل + بوت واتساب + لوحة تشوف منها الطلبات + ربط وأتمتة واتساب (بدل 29,000، وبيوصل 33,000 حسب حجم الموقع)",
     );
-    expect(store?.price).toBe("من ٤٩,٠٠٠ ج.م + ٢,٥٠٠ ج.م شهريًا");
+    expect(store?.price).toBe("من 49,000 ج.م + 2,500 ج.م شهريًا");
     expect(store?.includes).toBe(
-      "متجر كامل + البوت + لوحة إدارة + دفع وشحن حسب المتاح للمشروع (بدل ٥٢,٥٠٠)",
+      "متجر كامل + البوت + لوحة إدارة + دفع وشحن حسب المتاح للمشروع (بدل 52,500)",
     );
   });
 
   it("keeps the four monthly items with their approved prices", () => {
     expect(content.monthlyItems.map((m) => `${m.name}: ${m.price}`)).toEqual([
-      "محتوى: ٦,٠٠٠ ج.م شهريًا",
-      "إدارة ملف جوجل: ١,٥٠٠ ج.م شهريًا",
-      "إعلانات: ١٥٪ بحد أدنى ٥,٠٠٠ ج.م",
-      "صيانة بعد الست شهور: ٦٠٠ ج.م شهريًا",
+      "محتوى: 6,000 ج.م شهريًا",
+      "إدارة ملف جوجل: 1,500 ج.م شهريًا",
+      "إعلانات: 15٪ بحد أدنى 5,000 ج.م",
+      "صيانة بعد الست شهور: 600 ج.م شهريًا",
     ]);
   });
 
@@ -79,8 +79,8 @@ describe("assistant", () => {
   it("lists the single services cheapest first, one line each", () => {
     const lines = answer("الخدمات بكام؟").text.split("\n");
     expect(lines).toHaveLength(12);
-    expect(lines[1]).toBe("باقة الطالب: ٧٥٠ ج.م");
-    expect(lines[11]).toBe("متجر كامل بدفع وشحن: من ٤٥,٠٠٠ ج.م");
+    expect(lines[1]).toBe("باقة الطالب: 750 ج.م");
+    expect(lines[11]).toBe("متجر كامل بدفع وشحن: من 45,000 ج.م");
     const bases = servicesCheapestFirst().map((s) => s.base);
     expect(bases).toEqual([...bases].sort((a, b) => a - b));
     expect(answer("عندك إيه؟").text).toBe(answer("الخدمات بكام؟").text);
@@ -88,8 +88,8 @@ describe("assistant", () => {
 
   it("names which price is the single service and which is the package", () => {
     const text = answer("المتجر بكام؟").text;
-    expect(text).toContain("متجر كامل بدفع وشحن، كخدمة لوحدها: من ٤٥,٠٠٠ ج.م");
-    expect(text).toContain("باقة «متجر كامل»، كباقة: من ٤٩,٠٠٠ ج.م + ٢,٥٠٠ ج.م شهريًا");
+    expect(text).toContain("متجر كامل بدفع وشحن، كخدمة لوحدها: من 45,000 ج.م");
+    expect(text).toContain("باقة «متجر كامل»، كباقة: من 49,000 ج.م + 2,500 ج.م شهريًا");
   });
 
   it("answers anything outside the config with the exact fallback line", () => {

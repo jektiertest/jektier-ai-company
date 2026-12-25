@@ -64,7 +64,7 @@
   @media (max-width:520px){.jkw-panel{right:8px;left:8px;width:auto;bottom:150px;height:auto;max-height:76dvh}
     .jkw-btn{right:14px;bottom:92px;width:56px;height:56px}
     .jkw-btn img{width:100%;height:100%}}
-  .jkw-btn.jkw-hidden{opacity:0;pointer-events:none;transform:translateY(10px) scale(.9)}
+  .jkw-btn.jkw-hidden{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(10px) scale(.9);transition:none}
   .jkw-btn{opacity:1;transition:opacity .18s ease,transform .18s ease,box-shadow .28s}
   .jkw-left.jkw-btn{right:auto;left:18px}
   .jkw-left.jkw-panel{right:auto;left:18px}
@@ -242,7 +242,11 @@
   function coveredByControl(){
     var r = btn.getBoundingClientRect();
     if (!r.width) return false;
-    var pts = [[r.left+6,r.top+6],[r.right-6,r.top+6],[r.left+6,r.bottom-6],[r.right-6,r.bottom-6],[r.left+r.width/2,r.top+r.height/2]];
+    // Look a few pixels outside the launcher so it steps aside before a control reaches it.
+    var m = 8;
+    var pts = [[r.left+6,r.top-m],[r.right-6,r.top-m],[r.left-m,r.top+r.height/2],[r.right+m,r.top+r.height/2],
+               [r.left+6,r.bottom+m],[r.right-6,r.bottom+m],[r.left+6,r.top+6],[r.right-6,r.bottom-6],
+               [r.left+r.width/2,r.top+r.height/2]];
     for (var i=0;i<pts.length;i++){
       var stack = document.elementsFromPoint(pts[i][0], pts[i][1]) || [];
       for (var j=0;j<stack.length;j++){
@@ -259,11 +263,21 @@
     if (open) return;
     btn.classList.toggle("jkw-hidden", coveredByControl());
   }
-  function queueCover(){ clearTimeout(coverT); coverT = setTimeout(checkCover, 120); }
+  var rafPending = false;
+  function queueCover(){
+    if (rafPending) return;
+    rafPending = true;
+    var run = function(){ rafPending = false; checkCover(); };
+    if (window.requestAnimationFrame) window.requestAnimationFrame(run); else setTimeout(run, 16);
+  }
   window.addEventListener("scroll", queueCover, { passive: true });
   window.addEventListener("resize", queueCover);
-  setTimeout(checkCover, 600);
-  setTimeout(checkCover, 2000);
+  document.addEventListener("input", queueCover, true);
+  document.addEventListener("focusin", queueCover, true);
+  setInterval(checkCover, 500);
+  setTimeout(checkCover, 400);
+  setTimeout(checkCover, 1200);
+  setTimeout(checkCover, 2500);
 
   // The New Year offer card is the one piece of content the launcher must not sit over.
   var timerEl = document.querySelector('[role="timer"]');

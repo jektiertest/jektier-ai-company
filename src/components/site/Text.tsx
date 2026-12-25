@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-const DIGIT_RUN = /([٠-٩][٠-٩,]*٪?)/g;
+const DIGIT_RUN = /([0-9٠-٩][0-9٠-٩,.]*(?:٪|%)?)/g;
 
 /** Renders config copy, keeping every figure LTR and in the numeral font. */
 export function T({ children }: { children: string }) {
