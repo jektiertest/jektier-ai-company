@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
-import { offer, packages, ui } from "@/content/site";
+import { n, offer, packages, ui } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 import { T } from "./Text";
@@ -29,8 +29,8 @@ export function PackageCards() {
             const monthly = /\+\s*([0-9,]+)\s*ج\.م\s*شهريًا/.exec(pkg.price);
             return (
               <p className="mt-2 rounded-lg bg-highlight/15 px-3 py-2 text-sm font-bold text-highlight">
-                {offer.afterLabel}: <span className="num">{after.toLocaleString("en-US")}</span> ج.م
-                {monthly ? <span className="font-medium"> + {monthly[1]} ج.م شهريًا</span> : null}
+                {offer.afterLabel}: <span className="num">{n(after)}</span> ج.م
+                {monthly ? <span className="font-medium"> + {n(Number(monthly[1].replace(/,/g, "")))} ج.م شهريًا</span> : null}
                 <span className="ms-2 font-normal text-muted-foreground">({offer.short})</span>
               </p>
             );

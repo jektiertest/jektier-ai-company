@@ -265,6 +265,15 @@
   setTimeout(checkCover, 600);
   setTimeout(checkCover, 2000);
 
+  // The New Year offer card is the one piece of content the launcher must not sit over.
+  var timerEl = document.querySelector('[role="timer"]');
+  if (timerEl && window.IntersectionObserver) {
+    new IntersectionObserver(function (entries) {
+      var vis = entries.some(function (e) { return e.isIntersecting; });
+      btn.classList.toggle("jkw-hidden", vis && !open);
+    }, { threshold: 0.15 }).observe(timerEl);
+  }
+
   btn.onclick = function () {
     open = !open; panel.classList.toggle("on", open);
     if (open && !body.children.length) { paint(); bubble("bot", T[lang].hello); }
