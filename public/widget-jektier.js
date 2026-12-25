@@ -239,6 +239,20 @@
     if (Math.abs(y - lastY) > 120){ lastY = y; clearTimeout(sT); sT = setTimeout(hop, 220); }
   }, { passive: true });
 
+  function overlapsAvoid(){
+    try {
+      var r = btn.getBoundingClientRect();
+      if (!r.width) return false;
+      var m = 10;
+      var list = document.querySelectorAll(".jkw-avoid");
+      for (var i = 0; i < list.length; i++) {
+        var b = list[i].getBoundingClientRect();
+        if (b.width === 0 || b.height === 0) continue;
+        if (r.right + m > b.left && r.left - m < b.right && r.bottom + m > b.top && r.top - m < b.bottom) return true;
+      }
+    } catch (e) {}
+    return false;
+  }
   function coveredByControl(){
     var r = btn.getBoundingClientRect();
     if (!r.width) return false;
@@ -261,7 +275,7 @@
   var coverT = null;
   function checkCover(){
     if (open) return;
-    btn.classList.toggle("jkw-hidden", coveredByControl());
+    btn.classList.toggle("jkw-hidden", coveredByControl() || overlapsAvoid());
   }
   var rafPending = false;
   function queueCover(){

@@ -32,7 +32,7 @@ export function OfferCountdown() {
   ];
 
   return (
-    <div className="mt-6 rounded-2xl border border-highlight/40 bg-highlight/10 p-4 md:inline-block">
+    <div className="jkw-avoid mt-6 rounded-2xl border border-highlight/40 bg-highlight/10 p-4 md:inline-block">
       <p className="font-heading text-base font-extrabold text-highlight md:text-lg">{offer.headline}</p>
       <div className="mt-3 flex items-stretch gap-2" role="timer" aria-live="off">
         {cells.map(([value, label]) => (
