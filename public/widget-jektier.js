@@ -110,8 +110,9 @@
     d.className = "jkw-m " + (role === "user" ? "user" : "bot");
     d.textContent = text; body.appendChild(d); body.scrollTop = body.scrollHeight; return d;
   }
-  function send(text, img) {
+  function send(text, img, viaVoice) {
     text = (text || "").trim(); if ((!text && !img) || busy) return;
+    if (viaVoice) { voiceOn = true; syncSpk(); }
     busy = true; sendBtn.disabled = true; input.value = "";
     if (img) { var im = document.createElement("img"); im.src = img; im.alt = ""; im.style.cssText = "max-width:200px;border-radius:10px;display:block;margin-bottom:6px"; }
     bubble("user", text || (lang === "ar" ? "[صورة]" : "[photo]"));
@@ -140,10 +141,30 @@
     voiceOn = !voiceOn; localStorage.setItem("jkw.voice", voiceOn ? "1" : "0"); syncSpk();
     if (!voiceOn && window.speechSynthesis) speechSynthesis.cancel();
   });
+  var TTS = API.replace(/\/api\/chat$/, "/api/tts");
+  var audioEl = null, ttsBroken = false;
   function speak(text){
-    if (!voiceOn || !window.speechSynthesis || !text) return;
-    var clean = String(text).replace(/https?:\/\/\S+/g, "").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
-    if (!clean) return;
+    if (!voiceOn || !text) return;
+    var clean0 = String(text).replace(/https?:\/\/\S+/g, "").replace(/[*_`#>]/g, "").replace(/\s+/g, " ").trim();
+    if (!clean0) return;
+    if (!ttsBroken) {
+      fetch(TTS, { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ text: clean0.slice(0, 1200), voice: "Orus", lang: lang }) })
+        .then(function (r) { if (!r.ok) throw new Error("tts"); return r.json(); })
+        .then(function (j) {
+          var b64 = j && (j.audio || j.audioBase64 || j.data);
+          if (!b64) throw new Error("no audio");
+          if (audioEl) { try { audioEl.pause(); } catch (e) {} }
+          audioEl = new Audio("data:" + (j.mime || "audio/wav") + ";base64," + b64);
+          audioEl.play().catch(function () {});
+        })
+        .catch(function () { ttsBroken = true; browserSpeak(clean0); });
+      return;
+    }
+    browserSpeak(clean0);
+  }
+  function browserSpeak(clean){
+    if (!window.speechSynthesis || !clean) return;
     try{
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(clean);
@@ -164,7 +185,7 @@
       rec.onstart = function(){ listening = true; micBtn.classList.add("rec"); };
       rec.onend = function(){ listening = false; micBtn.classList.remove("rec"); };
       rec.onerror = function(){ listening = false; micBtn.classList.remove("rec"); };
-      rec.onresult = function(e){ var said = ""; for (var i=0;i<e.results.length;i++) said += e.results[i][0].transcript; said = (said||"").trim(); if (said) send(said); };
+      rec.onresult = function(e){ var said = ""; for (var i=0;i<e.results.length;i++) said += e.results[i][0].transcript; said = (said||"").trim(); if (said) send(said, null, true); };
       rec.start();
     }catch(e){ listening = false; micBtn.classList.remove("rec"); }
   });
@@ -204,6 +225,11 @@
     if (open) input.focus();
   };
   panel.querySelector(".jkw-x").onclick = function () { open = false; panel.classList.remove("on"); };
+  document.addEventListener("click", function (e) {
+    if (!open) return;
+    if (panel.contains(e.target) || btn.contains(e.target)) return;
+    open = false; panel.classList.remove("on");
+  }, true);
   sendBtn.onclick = function () { send(input.value); };
   input.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input.value); }
