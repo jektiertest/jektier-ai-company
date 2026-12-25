@@ -73,8 +73,8 @@ export const site = {
   brandAr: "جكتر",
   baseUrl: SITE_URL,
   ogImage: `${SITE_URL}/og-image.png`,
-  logoGear: `${BASE}assets/logo-gear-96.png`,
-  logoFull: `${BASE}assets/logo-jektier-720.png`,
+  logoGear: `${BASE}assets/logo-gear-96.webp`,
+  logoFull: `${BASE}assets/logo-jektier-720.webp`,
   location: "القصير والغردقة — البحر الأحمر",
   workArea: "بنشتغل أونلاين لعملاء في أي مكان في العالم، والمكتب في القصير والغردقة للاجتماعات والعملاء المحليين.",
   // Owner fills these. Empty means the placeholder chip is shown instead.

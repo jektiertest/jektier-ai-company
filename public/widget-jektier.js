@@ -79,7 +79,7 @@
 
   var btn = document.createElement("button");
   btn.className = "jkw-btn"; btn.type = "button"; btn.setAttribute("aria-label", "JEKTIER AI assistant");
-  btn.innerHTML = '<img src="/assets/logo-gear-96.png" alt="JEKTIER" width="46" height="46">';
+  btn.innerHTML = '<img src="/assets/logo-gear-96.webp" alt="JEKTIER" width="46" height="46">';
 
   var panel = document.createElement("div");
   panel.className = "jkw-panel"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", "JEKTIER AI chat");
