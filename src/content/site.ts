@@ -738,6 +738,30 @@ export const admin = {
   },
 } as const;
 
+// Extras sold on top of the core services. Prices from the v4 price list.
+export const extras: ReadonlyArray<{ name: string; price: string }> = [
+  { name: "QR دفع (فودافون كاش / إنستاباي)", price: "١٬٢٠٠ ج.م" },
+  { name: "QR لينك تري", price: "١٬٥٠٠ ج.م" },
+  { name: "صفحات سوبر ماركت على شيتس وفورم", price: "٥٬٠٠٠ ج.م + ٤٠٠ ج.م شهريًا" },
+  { name: "توثيق جوجل", price: "٣٬٠٠٠ ج.م + ١٬٥٠٠ ج.م شهريًا" },
+  { name: "باقة الطالب", price: "٧٥٠ ج.م" },
+  { name: "قائمة QR بالترابيزات", price: "٦٬٠٠٠ ج.م + ٦٠٠ ج.م شهريًا" },
+];
+
+// Delivery window per service. No money-back promise.
+export const warranty = {
+  title: "التسليم في المدة المكتوبة لكل خدمة",
+  note: "الضمان يبدأ من لحظة استلام المحتوى كامل مع أول دفعة، ويتوقف أثناء مراجعة العميل.",
+  rows: [
+    { name: "قائمة QR", duration: "٧٢ ساعة" },
+    { name: "صفحة هبوط", duration: "٧٢ ساعة" },
+    { name: "موقع", duration: "٧ أيام" },
+    { name: "متجر", duration: "١٤ يوم" },
+    { name: "حجز", duration: "١٤ يوم" },
+    { name: "بوت", duration: "١٤ يوم" },
+  ],
+} as const;
+
 // Market comparison. Ranges only: no competitor names, no invented figures.
 export const comparison = {
   title: "مقارنة السوق",
