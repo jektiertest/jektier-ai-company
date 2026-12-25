@@ -92,7 +92,7 @@ export const site = {
 // An empty string means "not published yet", and that icon is hidden.
 export const social = {
   instagram: "https://www.instagram.com/shazly_jektier/",
-  facebook: "",
+  facebook: "https://www.facebook.com/shazly.jektier",
 } as const;
 
 export const placeholders = {
