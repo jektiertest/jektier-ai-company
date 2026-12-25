@@ -69,7 +69,7 @@ const perMonth = (a: number) => `${n(a)} ${egp} ${monthly}`;
 // Site basics
 // ---------------------------------------------------------------------------
 export const site = {
-  brand: "JEKTIER",
+  brand: "JEKTIER AI COMPANY",
   brandAr: "جكتر",
   baseUrl: SITE_URL,
   ogImage: `${SITE_URL}/og-image.png`,
@@ -81,7 +81,7 @@ export const site = {
   whatsappNumber: "201003546212",
   email: "shazlijektier@gmail.com",
   footerLine: `موقع شغّال، وبوت يرد على عملاءك ${n(f.botHoursPerDay)} ساعة.`,
-  copyright: `© ${n(f.copyrightYear).replace(",", "")} جكتر · شاذلي جكتر`,
+  copyright: `© ${n(f.copyrightYear).replace(",", "")} JEKTIER AI COMPANY · شاذلي جكتر`,
 } as const;
 
 // What every Jektier site ships with. These four are the product standard, not
@@ -670,7 +670,7 @@ export const assistant = {
 // ---------------------------------------------------------------------------
 export const seo = {
   home: {
-    title: "جكتر | مواقع وبوتات ذكية للشركات الصغيرة في مصر",
+    title: "JEKTIER AI COMPANY | مواقع وبوتات ذكية للشركات الصغيرة في مصر",
     description:
       "جكتر بتبني موقع وبوت ذكي يرد على عملاءك ويستقبل طلباتهم، بسعر معلن قبل ما تدفع، والحسابات باسمك. بنشتغل أونلاين لأي مكان في العالم، والمكتب في القصير والغردقة للاجتماعات والعملاء المحليين.",
   },
