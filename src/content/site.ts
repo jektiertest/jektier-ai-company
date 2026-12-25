@@ -742,7 +742,7 @@ export const admin = {
 export const comparison = {
   title: "مقارنة السوق",
   note: "أسعار معلنة من صفحات السوق — ديسمبر ٢٠٢٦",
-  cols: { service: "الخدمة", ours: "جيكتر", market: "السوق" },
+  cols: { service: "الخدمة", ours: "جكتر", market: "السوق" },
   rows: [
     { name: "قائمة QR", ours: "2,500", market: "مفيش منافس مصري معلن" },
     { name: "صفحة هبوط", ours: "6,000", market: "7,500–8,000" },
