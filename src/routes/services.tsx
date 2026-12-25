@@ -4,7 +4,7 @@ import { Card, PageTitle, Section, SectionTitle } from "@/components/site/Layout
 import { PriceTable } from "@/components/site/Pricing";
 import { T } from "@/components/site/Text";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
-import { families, nav, pageHead, smallStart, ui, whatsappMessages } from "@/content/site";
+import { families, nav, pageHead, productStandards, smallStart, ui, whatsappMessages } from "@/content/site";
 
 export const Route = createFileRoute("/services")({
   staticData: { sitemap: true },
@@ -42,6 +42,19 @@ function ServicesPage() {
                   </dd>
                 </div>
               </dl>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section className="border-t border-border">
+        <SectionTitle>{productStandards.title}</SectionTitle>
+        <p className="mt-2 max-w-2xl text-muted-foreground">{productStandards.intro}</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          {productStandards.items.map((item) => (
+            <Card key={item.id}>
+              <h3 className="text-lg font-bold">{item.name}</h3>
+              <p className="mt-2 text-muted-foreground">{item.text}</p>
             </Card>
           ))}
         </div>

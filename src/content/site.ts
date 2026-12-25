@@ -88,6 +88,19 @@ export const site = {
   copyright: `© ${n(f.copyrightYear).replace(",", "")} جكتر · شاذلي جكتر`,
 } as const;
 
+// What every Jektier site ships with. These four are the product standard, not
+// internal practice, and the Jektier site demonstrates each one itself.
+export const productStandards = {
+  title: "كل موقع من جكتر بييجي بيه جاهز",
+  intro: "الأربعة دول مش إضافات — بيبقوا جزء من الموقع اللي بتستلمه.",
+  items: [
+    { id: "bot", name: "بوت بلوجو شركتك", text: "زرار البوت ووشّه هو لوجو شركتك في دايرة، بيتحرك مع الزائر وهو بينزل في الصفحة، ومش بيغطي أي زرار." },
+    { id: "memory", name: "بوت بيفتكر العميل الراجع", text: "لو العميل رجع وقال اسمه أو رقمه، البوت يفتكر آخر محادثة ويفتح من نفس الموضوع ويسلم عليه باسمه." },
+    { id: "sheet", name: "كل طلب على جوجل شيت بتاعك", text: "كل طلب أو استفسار من الفورم بينزل تلقائي في شيت على الدرايف بتاعك، بأعمدة جاهزة للتسويق: الاسم، الرقم، النشاط، الطلب، التاريخ، المصدر." },
+    { id: "messenger", name: "واتساب وماسنجر", text: "قناتين تواصل جانب بعض: واتساب وماسنجر، عشان العميل يختار اللي يريحه." },
+  ],
+} as const;
+
 // New Year offer. The countdown and every discounted price derive from these
 // three values, so the site can never show an offer that has already expired.
 export const offer = {
