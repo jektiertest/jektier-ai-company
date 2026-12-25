@@ -12,7 +12,7 @@ export function Wordmark({ className }: { className?: string }) {
       aria-label={site.brandAr}
       className={cn("inline-flex min-h-11 items-center gap-2.5", className)}
     >
-      <img src={site.logoGear} alt="جكتر" width={40} height={40} className="size-10 shrink-0" />
+      <img src={site.logoGear} alt="جيكتر" width={40} height={40} className="size-10 shrink-0" />
       <span className="font-brand text-xl font-bold tracking-[0.08em]">{site.brand}</span>
     </Link>
   );

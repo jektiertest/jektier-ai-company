@@ -217,7 +217,13 @@
 
   // On the contact page the form's submit button sits bottom-right, so the widget docks left there.
   var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (/contact/i.test(location.pathname)) { btn.classList.add("jkw-left"); panel.classList.add("jkw-left"); }
+  if (/contact/i.test(location.pathname)) {
+    btn.classList.add("jkw-left"); panel.classList.add("jkw-left");
+    // Keep the form's submit button clear of the floating widget at the end of the page.
+    var pad = document.createElement("style");
+    pad.textContent = "@media (max-width:520px){main{padding-bottom:172px!important}}@media (min-width:521px){main{padding-bottom:132px!important}}";
+    document.head.appendChild(pad);
+  }
 
   // entrance bounce, then a small hop now and then, plus a hop on scroll (like the Sayad bot)
   if (!REDUCE) btn.classList.add("jkw-in");
