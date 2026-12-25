@@ -329,6 +329,35 @@
       }
     }
     btn.classList.remove("jkw-hidden");
+    reserveSpace();
+  }
+  // النص ما يقفش تحت الزرار: نحجز له حشو بعرض الزرار + 8px في اتجاه الزرار.
+  var padded = [];
+  function clearPad(){
+    for (var i = 0; i < padded.length; i++) {
+      try { padded[i].el.style[padded[i].prop] = padded[i].old; } catch (e) {}
+    }
+    padded = [];
+  }
+  function reserveSpace(){
+    clearPad();
+    var r = btn.getBoundingClientRect();
+    if (!r.width) return;
+    var list = document.querySelectorAll("p,h1,h2,h3,h4,li,figcaption");
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      if (btn.contains(el) || panel.contains(el)) continue;
+      var q = el.getBoundingClientRect();
+      if (!q.width || !q.height) continue;
+      if (q.right + 8 <= r.left || q.left >= r.right) continue;
+      if (q.bottom <= r.top || q.top >= r.bottom) continue;
+      var rtl = getComputedStyle(el).direction === "rtl";
+      var prop = rtl ? "paddingInlineStart" : "paddingInlineEnd";
+      var old = el.style[prop] || "";
+      var cur = parseFloat(getComputedStyle(el)[prop]) || 0;
+      el.style[prop] = (cur + Math.round(r.width + 8)) + "px";
+      padded.push({ el: el, prop: prop, old: old });
+    }
   }
   function checkCover(){ placeLauncher(); }
   var rafPending = false;
