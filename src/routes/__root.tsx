@@ -111,6 +111,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: `${BASE}icon-192.png`, type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: `${BASE}apple-touch-icon.png` },
     ],
+    // Floating JEKTIER AI assistant. The script is served from this site (no third-party tag);
+    // it renders its own button and panel and talks to the bot API directly.
+    scripts: [{ src: `${BASE}widget-jektier.js`, defer: true }],
   }),
   shellComponent: RootShell,
   component: RootComponent,
