@@ -752,6 +752,7 @@ export const extras: ReadonlyArray<{ name: string; price: string }> = [
 export const warranty = {
   title: "التسليم في المدة المكتوبة لكل خدمة",
   note: "الضمان يبدأ من لحظة استلام المحتوى كامل مع أول دفعة، ويتوقف أثناء مراجعة العميل.",
+  fixes: "٦ شهور إصلاح أخطاء مجانية بعد التسليم — أي عيب في اللي اتفقنا عليه، مش تعديلات ولا محتوى جديد.",
   rows: [
     { name: "قائمة QR", duration: "٧٢ ساعة" },
     { name: "صفحة هبوط", duration: "٧٢ ساعة" },
