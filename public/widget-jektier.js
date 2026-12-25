@@ -64,7 +64,14 @@
   @media (max-width:520px){.jkw-panel{right:8px;left:8px;width:auto;bottom:150px;height:auto;max-height:76dvh}
     .jkw-btn{right:14px;bottom:92px;width:56px;height:56px}
     .jkw-btn img{width:42px;height:42px}}
-  @media (prefers-reduced-motion:reduce){.jkw-btn::after{animation:none}}
+  .jkw-left.jkw-btn{right:auto;left:18px}
+  .jkw-left.jkw-panel{right:auto;left:18px}
+  @media (max-width:520px){.jkw-left.jkw-btn{right:auto;left:14px}.jkw-left.jkw-panel{right:auto;left:8px}}
+  @media (prefers-reduced-motion:reduce){
+    .jkw-btn::after{animation:none}
+    .jkw-btn.jkw-in,.jkw-btn.jkw-hop{animation:none}
+    .jkw-btn,.jkw-tool.rec{transition:none;animation:none}
+  }
   `;
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -208,11 +215,15 @@
     fr.readAsDataURL(f);
   });
 
+  // On the contact page the form's submit button sits bottom-right, so the widget docks left there.
+  var REDUCE = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (/contact/i.test(location.pathname)) { btn.classList.add("jkw-left"); panel.classList.add("jkw-left"); }
+
   // entrance bounce, then a small hop now and then, plus a hop on scroll (like the Sayad bot)
-  btn.classList.add("jkw-in");
+  if (!REDUCE) btn.classList.add("jkw-in");
   var hopT = null;
-  function hop(){ if (open) return; btn.classList.remove("jkw-hop"); void btn.offsetWidth; btn.classList.add("jkw-hop"); }
-  function scheduleHop(){ clearTimeout(hopT); hopT = setTimeout(function(){ hop(); scheduleHop(); }, 7000 + Math.random() * 6000); }
+  function hop(){ if (open || REDUCE) return; btn.classList.remove("jkw-hop"); void btn.offsetWidth; btn.classList.add("jkw-hop"); }
+  function scheduleHop(){ clearTimeout(hopT); if (REDUCE) return; hopT = setTimeout(function(){ hop(); scheduleHop(); }, 7000 + Math.random() * 6000); }
   scheduleHop();
   var lastY = window.scrollY, sT = null;
   window.addEventListener("scroll", function(){
