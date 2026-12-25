@@ -4,6 +4,7 @@ import { nav, site, ui } from "@/content/site";
 
 import { ContactDetails } from "./ContactDetails";
 import { Container } from "./Layout";
+import { SocialLinks } from "./SocialLinks";
 import { T } from "./Text";
 import { Wordmark } from "./Wordmark";
 
@@ -17,6 +18,7 @@ export function SiteFooter() {
             <p className="mt-2 text-muted-foreground">
               <T>{site.footerLine}</T>
             </p>
+            <SocialLinks className="mt-4" />
           </div>
           <nav aria-label="روابط الموقع">
             <ul className="grid grid-cols-2 gap-x-4">

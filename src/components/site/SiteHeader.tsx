@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { nav, ui } from "@/content/site";
 
 import { Container } from "./Layout";
+import { SocialLinks } from "./SocialLinks";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { Wordmark } from "./Wordmark";
 
@@ -46,6 +47,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-2">
+            <SocialLinks className="hidden sm:flex" />
             <WhatsAppButton variant="outline" className="hidden sm:inline-flex" />
             <button
               type="button"
@@ -94,6 +96,7 @@ export function SiteHeader() {
               ))}
             </nav>
             <WhatsAppButton className="mt-8 w-full" />
+            <SocialLinks className="mt-4 justify-center" />
           </Container>
         </div>
       ) : null}
