@@ -737,3 +737,18 @@ export const admin = {
     replied_at: "وقت الرد",
   },
 } as const;
+
+// Market comparison. Ranges only: no competitor names, no invented figures.
+export const comparison = {
+  title: "مقارنة السوق",
+  note: "أسعار معلنة من صفحات السوق — ديسمبر ٢٠٢٦",
+  cols: { service: "الخدمة", ours: "جيكتر", market: "السوق" },
+  rows: [
+    { name: "قائمة QR", ours: "2,500", market: "مفيش منافس مصري معلن" },
+    { name: "صفحة هبوط", ours: "6,000", market: "7,500–8,000" },
+    { name: "موقع", ours: "من 14,000", market: "من 3,000 (باقات سنوية) لحد 39,000" },
+    { name: "متجر", ours: "من 18,000", market: "من 11,000 لحد 75,000" },
+    { name: "حجز", ours: "من 22,000 ملكية", market: "اشتراك 249–299/شهر" },
+    { name: "بوت", ours: "7,500 + 1,500/شهر", market: "تجهيز من 15,000 · اشتراك 299–899/شهر" },
+  ],
+} as const;

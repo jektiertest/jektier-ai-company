@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { Closing } from "@/components/site/Closing";
 import { PageTitle, Section, SectionTitle } from "@/components/site/Layout";
-import { PackageCards, PriceTable } from "@/components/site/Pricing";
+import { PriceTable } from "@/components/site/Pricing";
 import { T } from "@/components/site/Text";
-import { monthlyItems, nav, pageHead, pricingPage, rulesList, services } from "@/content/site";
+import { comparison, extras, monthlyItems, nav, pageHead, pricingPage, rulesList, services, warranty } from "@/content/site";
 
 export const Route = createFileRoute("/pricing")({
   staticData: { sitemap: true },
@@ -16,10 +16,6 @@ function PricingPage() {
   return (
     <>
       <PageTitle title={nav[3].label} />
-      <Section>
-        <PackageCards />
-      </Section>
-
       <Section className="border-t border-border">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
@@ -57,6 +53,42 @@ function PricingPage() {
         </div>
       </Section>
 
+
+      <Section className="border-t border-border">
+        <h2 className="mb-4 text-xl font-bold text-muted-foreground">خدمات إضافية</h2>
+        <PriceTable caption="خدمات إضافية" rows={extras} />
+      </Section>
+
+      <Section className="border-t border-border">
+        <h2 className="mb-4 text-xl font-bold text-muted-foreground">{warranty.title}</h2>
+        <PriceTable caption={warranty.title} rows={warranty.rows} />
+        <p className="mt-3 text-sm text-muted-foreground">{warranty.note}</p>
+      </Section>
+
+      <Section className="border-t border-border">
+        <h2 className="mb-4 text-xl font-bold text-muted-foreground">{comparison.title}</h2>
+        <div className="overflow-x-auto rounded-2xl border border-border">
+          <table className="w-full text-start text-sm md:text-base">
+            <thead>
+              <tr className="border-b border-border">
+                <th scope="col" className="px-4 py-3 text-start font-medium">{comparison.cols.service}</th>
+                <th scope="col" className="px-4 py-3 text-start font-medium">{comparison.cols.ours}</th>
+                <th scope="col" className="px-4 py-3 text-start font-medium text-muted-foreground">{comparison.cols.market}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.rows.map((row) => (
+                <tr key={row.name} className="border-b border-border last:border-b-0">
+                  <th scope="row" className="px-4 py-3 text-start align-top font-medium">{row.name}</th>
+                  <td className="px-4 py-3 text-start align-top">{row.ours}</td>
+                  <td className="px-4 py-3 text-start align-top text-muted-foreground">{row.market}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-sm text-muted-foreground">{comparison.note}</p>
+      </Section>
       <Closing />
     </>
   );
