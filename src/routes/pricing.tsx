@@ -61,7 +61,10 @@ function PricingPage() {
 
       <Section className="border-t border-border">
         <h2 className="mb-4 text-xl font-bold text-muted-foreground">{warranty.title}</h2>
-        <PriceTable caption={warranty.title} rows={warranty.rows} />
+        <PriceTable
+          caption={warranty.title}
+          rows={warranty.rows.map((row) => ({ name: row.name, price: row.duration }))}
+        />
         <p className="mt-3 text-sm text-muted-foreground">{warranty.note}</p>
       </Section>
 
